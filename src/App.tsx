@@ -5,6 +5,7 @@ import { AppStateProvider } from './app/AppStateProvider'
 import { useRoute } from './app/route'
 import { TimingContext, type Timing } from './app/timing'
 import { MD_QUERY, useMediaQuery } from './app/useMediaQuery'
+import { PortfolioBar } from './components/PortfolioBar'
 import { DesktopApp } from './features/desktop/DesktopApp'
 import { MobileApp } from './features/mobile/MobileApp'
 import { createServices, ServicesProvider } from './services'
@@ -36,7 +37,10 @@ export function App({ services, timing = FEEDBACK_TIMING, now = systemNow }: App
         <TimingContext.Provider value={timing}>
           <AppStateProvider now={now}>
             <MotionConfig reducedMotion="user">
-              <Shell />
+              <div className="flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
+                <PortfolioBar />
+                <Shell />
+              </div>
             </MotionConfig>
           </AppStateProvider>
         </TimingContext.Provider>

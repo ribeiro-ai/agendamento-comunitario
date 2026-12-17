@@ -59,9 +59,9 @@ export const PAGES_COPY = {
     dayLabel: (day: number, month: string, year: number) => `${day} de ${month.toLowerCase()} de ${year}`,
     emptyList: 'Nenhum evento neste mês.',
   },
-  configuracoes: {
-    title: 'Configurações',
-    subtitle: 'Em definição.',
+  loadError: {
+    message: 'Não foi possível carregar os dados. Tente novamente.',
+    retry: 'Tentar novamente',
   },
   cancel: {
     title: 'Cancelar agendamento?',

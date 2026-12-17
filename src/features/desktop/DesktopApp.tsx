@@ -4,9 +4,7 @@ import { routeHref, type Route } from '../../app/route'
 import { LG_QUERY, useMediaQuery } from '../../app/useMediaQuery'
 import { LiquidBackground } from '../../components/ui/LiquidBackground'
 import { NotFoundPage } from '../../components/ui/NotFoundPage'
-import { PageHeader } from '../../components/ui/molecules'
 import { Sidebar, type SidebarItem } from '../../components/ui/organisms'
-import { PAGES_COPY } from '../../copy/pages'
 import { SURFACE_VARIANTS } from '../../styles/motion'
 import { BookingFormPage } from './BookingFormPage'
 import { CalendarPage } from './CalendarPage'
@@ -19,7 +17,6 @@ const ROUTE_OF: Record<SidebarItem, Route> = {
   agendar: { name: 'agendar', patientId: null },
   assistencia: { name: 'assistencia' },
   calendario: { name: 'calendario' },
-  configuracoes: { name: 'configuracoes' },
 }
 
 /** [DADO AUSENTE]: item ativo da Sidebar na Home e no Setor aberto — Home sem item; Setores destaca o subitem do setor. */
@@ -31,7 +28,6 @@ function activeItem(route: Route): SidebarItem | null {
       return 'agendar'
     case 'assistencia':
     case 'calendario':
-    case 'configuracoes':
       return route.name
     default:
       return null
@@ -49,8 +45,6 @@ function Page({ route, navigate }: { route: Route; navigate: (route: Route) => v
       return <SectorsPage sector={route.sector} navigate={navigate} />
     case 'calendario':
       return <CalendarPage />
-    case 'configuracoes':
-      return <PageHeader {...PAGES_COPY.configuracoes} />
     case 'not-found':
       return <NotFoundPage path={route.path} onGoHome={() => navigate({ name: 'home' })} />
     default:
@@ -77,7 +71,7 @@ export function DesktopApp({ route, navigate }: { route: Route; navigate: (route
   const collapsed = collapsedChoice ?? !wide
   const pageKey = route.name === 'agendar' ? routeHref(route) : route.name
   return (
-    <div ref={rootRef} className="relative isolate flex h-dvh p-6 text-primary">
+    <div ref={rootRef} className="relative isolate flex min-h-0 flex-1 p-6 text-primary">
       <LiquidBackground />
       <div data-testid="app-shell" className="flex min-w-0 flex-1 overflow-hidden rounded-3xl border border-subtle shadow-glass">
         <Sidebar

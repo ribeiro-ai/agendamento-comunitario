@@ -15,7 +15,6 @@ export const ORGANISMS_COPY = {
       agendar: 'Agendar',
       assistencia: 'Assistência',
       calendario: 'Calendário',
-      configuracoes: 'Configurações',
     },
     collapse: 'Minimizar menu',
     expand: 'Expandir menu',

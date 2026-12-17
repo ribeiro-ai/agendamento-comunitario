@@ -44,7 +44,16 @@ export function SectorsPage({ sector, navigate }: { sector: SectorSlug | null; n
     return (
       <>
         <PageHeader title={copy.title} subtitle={copy.subtitle} highlight={copy.highlight(formatDateBR(serviceDay))} />
-        <SectorList items={items} onSelect={(slug) => navigate({ name: 'setores', sector: slug })} />
+        {occupancy.status === 'error' ? (
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-default bg-subtle px-5 py-4 text-sm text-destructive">
+            <span>{PAGES_COPY.loadError.message}</span>
+            <Button variant="secondary" onClick={occupancy.reload}>
+              {PAGES_COPY.loadError.retry}
+            </Button>
+          </div>
+        ) : (
+          <SectorList items={items} onSelect={(slug) => navigate({ name: 'setores', sector: slug })} />
+        )}
       </>
     )
   }
@@ -81,9 +90,17 @@ function SectorPatients({ sector, date, dateOptions, onDateChange, navigate }: S
 
   return (
     <>
+      {list.status === 'error' && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 border-b border-default bg-subtle px-5 py-4 text-sm text-destructive">
+          <span>{PAGES_COPY.loadError.message}</span>
+          <Button variant="secondary" onClick={list.reload}>
+            {PAGES_COPY.loadError.retry}
+          </Button>
+        </div>
+      )}
       <TableCard
         className="flex-1 rounded-none border-0"
-        empty={list.status !== 'loading' && rows.length === 0}
+        empty={list.status === 'ready' && rows.length === 0}
         // Filtro de presença sem resultado em data com agendados: só o título da busca, sem pedir para conferir o nome.
         emptyMessage={all.length === 0 ? copy.emptyDate : MOLECULES_COPY.emptySearch.title}
         header={

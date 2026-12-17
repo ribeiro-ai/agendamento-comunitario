@@ -12,7 +12,6 @@ export type Route =
   | { name: 'agendar'; patientId: string | null; edit?: boolean; reschedule?: boolean }
   | { name: 'setores'; sector: SectorSlug | null }
   | { name: 'calendario' }
-  | { name: 'configuracoes' }
   /** Fluxo mobile de agendamento; `from` decide o botão secundário da Identificação (Limpar | Voltar). */
   | { name: 'fluxo'; from: 'header' | 'lista' }
   | { name: 'not-found'; path: string }
@@ -39,7 +38,6 @@ export function parseRoute(input: string): Route {
     case 'busca':
     case 'assistencia':
     case 'calendario':
-    case 'configuracoes':
       return segments.length === 1 ? { name: head } : { name: 'not-found', path: rawPath }
     case 'agendar':
       if (segments.length > 1) return { name: 'not-found', path: rawPath }
@@ -95,8 +93,6 @@ export function routeTitle(route: Route): string {
       return `${route.sector ? getSector(route.sector).label : 'Serviços'} · ${APP_TITLE}`
     case 'calendario':
       return `Calendário · ${APP_TITLE}`
-    case 'configuracoes':
-      return `Configurações · ${APP_TITLE}`
     case 'fluxo':
       return `Novo agendamento · ${APP_TITLE}`
     case 'not-found':

@@ -15,7 +15,11 @@ export function toSectorItem(row: SectorOccupancy): SectorListItem {
   }
 }
 
-const cell = (value: string) => `"${value.replace(/"/g, '""')}"`
+const FORMULA_PREFIX = /^[\t\r]|^\s*[=+\-@]/
+const cell = (value: string) => {
+  const safe = FORMULA_PREFIX.test(value) ? `'${value}` : value
+  return `"${safe.replace(/"/g, '""')}"`
+}
 
 /** CSV do "Baixar CSV" (Setor aberto). [DADO AUSENTE]: colunas do arquivo — adotadas as visíveis na linha expandida. */
 export function toCsv(items: readonly PatientListItem[]): string {

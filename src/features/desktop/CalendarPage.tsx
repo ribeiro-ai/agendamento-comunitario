@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useAppState } from '../../app/appState'
 import { useAsyncData } from '../../app/useAsyncData'
+import { Button } from '../../components/ui/Button'
 import { CalendarLegend, CalendarToolbar, PageHeader, type CalendarView } from '../../components/ui/molecules'
 import { cn } from '../../components/ui/cn'
 import { MOLECULES_COPY } from '../../copy/molecules'
@@ -71,7 +72,14 @@ export function CalendarPage() {
           view={view}
           onViewChange={changeView}
         />
-        {view === 'month' ? (
+        {events.status === 'error' ? (
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-destructive">
+            <span>{PAGES_COPY.loadError.message}</span>
+            <Button variant="secondary" onClick={events.reload}>
+              {PAGES_COPY.loadError.retry}
+            </Button>
+          </div>
+        ) : view === 'month' ? (
           <>
             <CalendarMonth month={month} events={all} today={today} selected={selected} ready={ready} onSelect={jump} />
             <CalendarLegend />

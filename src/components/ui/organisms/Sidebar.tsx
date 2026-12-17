@@ -4,13 +4,13 @@ import { ORGANISMS_COPY } from '../../../copy/organisms'
 import { SIDEBAR_TRANSITION } from '../../../styles/motion'
 import { BrandLogo } from '../BrandLogo'
 import { cn, FOCUS_RING } from '../cn'
-import { IconAgendar, IconAssistencia, IconBuscar, IconCalendario, IconConfiguracoes, IconExpandirMenu, IconMinimizarMenu, type IconComponent } from '../icons'
+import { IconAgendar, IconAssistencia, IconBuscar, IconCalendario, IconExpandirMenu, IconMinimizarMenu, type IconComponent } from '../icons'
 import { NavGroup } from '../molecules/NavGroup'
 import { NavItem, NavItemContent } from '../NavItem'
 import { navItemClass } from '../navStyles'
 import { ScrollArea } from '../ScrollArea'
 
-export type SidebarItem = 'buscar' | 'agendar' | 'assistencia' | 'calendario' | 'configuracoes'
+export type SidebarItem = 'buscar' | 'agendar' | 'assistencia' | 'calendario'
 
 const MAIN: { id: SidebarItem; icon: IconComponent }[] = [
   { id: 'buscar', icon: IconBuscar },
@@ -92,7 +92,6 @@ export function Sidebar(props: SidebarProps) {
         </ScrollArea>
       </nav>
       <footer className="flex flex-col gap-1">
-        {item('configuracoes', IconConfiguracoes)}
         <button
           type="button"
           aria-expanded={!collapsed}

@@ -67,9 +67,9 @@ describe('Casca Desktop/Tablet (4014:15204 · 4014:10823 · 4014:10830)', () => 
   })
 
   it('Mobile: fundo líquido na raiz sem fundo opaco', () => {
-    const { container } = renderApp({ width: 393, hash: '#/' })
-    const root = container.firstElementChild
-    expect(root?.querySelector(':scope > canvas[aria-hidden="true"]')).toBeInTheDocument()
+    renderApp({ width: 393, hash: '#/' })
+    const root = screen.getByTestId('mobile-shell')
+    expect(root.querySelector(':scope > canvas[aria-hidden="true"]')).toBeInTheDocument()
     expect(root).not.toHaveClass('bg-surface-l2')
   })
 })

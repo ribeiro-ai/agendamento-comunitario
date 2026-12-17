@@ -5,6 +5,7 @@ import { useTiming } from '../../app/timing'
 import { useAsyncData } from '../../app/useAsyncData'
 import { useDebounced } from '../../app/useDebounced'
 import { getSector, type SectorSlug } from '../../config/house'
+import { Button } from '../../components/ui/Button'
 import { PageHeader, SearchToolbar, SelectMenu, TableHeader } from '../../components/ui/molecules'
 import { TableCard } from '../../components/ui/organisms'
 import { SelectTrigger } from '../../components/ui/SelectTrigger'
@@ -74,9 +75,17 @@ export function PatientsPage({ variant, navigate }: { variant: PatientsVariant; 
         search={{ value: query, onValueChange: setQuery, onClear: () => setQuery('') }}
         onNewPatient={() => navigate({ name: 'agendar', patientId: null })}
       />
+      {list.status === 'error' && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-default bg-subtle px-5 py-4 text-sm text-destructive">
+          <span>{PAGES_COPY.loadError.message}</span>
+          <Button variant="secondary" onClick={list.reload}>
+            {PAGES_COPY.loadError.retry}
+          </Button>
+        </div>
+      )}
       <TableCard
         className="flex-1"
-        empty={ready && items.length === 0}
+        empty={ready && list.status !== 'error' && items.length === 0}
         onNewPatient={() => navigate({ name: 'agendar', patientId: null })}
         header={
           <TableHeader variant="sector-filter">

@@ -28,7 +28,7 @@ export function MobileApp({ route, navigate }: { route: Route; navigate: (route:
   }
   const viewKey = inFlow ? `fluxo-${session}-${route.from}` : isNotFound ? `404-${route.path}` : `home-${homeSession}`
   return (
-    <div className="relative isolate flex min-h-dvh flex-col">
+    <div data-testid="mobile-shell" className="relative isolate flex min-h-0 flex-1 flex-col">
       <LiquidBackground />
       {/* Ação ativa em todas as etapas do fluxo, aberto pelo header ou pela lista (decisão do usuário 2026-12-15; no Figma, `00 — Identificação clique icon from search` fica default). */}
       <MobileHeader action="button" actionActive={inFlow} homeHref={routeHref({ name: 'home' })} onHome={goHome} onNewBooking={() => start('header')} />

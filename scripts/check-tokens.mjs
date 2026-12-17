@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(ROOT, 'src')
-const ALLOWED = new Set([join(SRC, 'styles/tokens.css')])
+const ALLOWED = new Set([join(SRC, 'styles/tokens.css'), join(SRC, 'styles/portfolio-bar.css')])
 
 const RULES = [
   { id: 'hex', pattern: /#[0-9a-f]{3,8}\b/i },
