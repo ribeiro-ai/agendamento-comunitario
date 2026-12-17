@@ -7,25 +7,25 @@ import { renderApp } from './harness'
 
 const copy = ORGANISMS_COPY
 
-describe('Marca → Home (#/)', () => {
+describe('Marca → Home (/)', () => {
   it('Sidebar: marca é link para a Home expandida e recolhida', () => {
     const props = { onCollapsedChange: () => undefined, sectorsOpen: false, onSectorsOpenChange: () => undefined, active: null, hrefFor: () => '#', sectorHref: () => '#' }
     const { rerender } = render(<O.Sidebar collapsed={false} {...props} />)
-    expect(screen.getByRole('link', { name: copy.sidebar.homeLink })).toHaveAttribute('href', '#/')
+    expect(screen.getByRole('link', { name: copy.sidebar.homeLink })).toHaveAttribute('href', '/')
     expect(screen.getByText(copy.sidebar.title)).toBeInTheDocument()
     rerender(<O.Sidebar collapsed {...props} />)
-    expect(screen.getByRole('link', { name: copy.sidebar.homeLink })).toHaveAttribute('href', '#/')
+    expect(screen.getByRole('link', { name: copy.sidebar.homeLink })).toHaveAttribute('href', '/')
   })
 
   it('Mobile Header: marca é link para a Home', () => {
     render(<O.MobileHeader onNewBooking={() => undefined} />)
-    expect(screen.getByRole('link', { name: copy.mobileHeader.homeLink })).toHaveAttribute('href', '#/')
+    expect(screen.getByRole('link', { name: copy.mobileHeader.homeLink })).toHaveAttribute('href', '/')
   })
 
   it('Desktop: clicar na marca volta da página atual para a Home', async () => {
-    renderApp({ width: 1440, hash: '#/calendario' })
+    renderApp({ width: 1440, path: '/calendario' })
     await userEvent.click(screen.getByRole('link', { name: copy.sidebar.homeLink }))
-    await waitFor(() => expect(window.location.hash === '' || window.location.hash === '#/').toBe(true))
+    await waitFor(() => expect(window.location.pathname).toBe('/'))
     await waitFor(() => expect(screen.queryByRole('link', { name: copy.sidebar.items.calendario })).not.toHaveAttribute('aria-current'))
   })
 

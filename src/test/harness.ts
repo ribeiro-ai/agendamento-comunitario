@@ -34,9 +34,10 @@ export function setViewport(width: number) {
   }
 }
 
-export function renderApp({ width = 393, hash = '#/', services }: { width?: number; hash?: string; services?: Partial<AppServices> } = {}) {
+export function renderApp({ width = 393, hash, path = '/', services }: { width?: number; hash?: string; path?: string; services?: Partial<AppServices> } = {}) {
   setViewport(width)
-  window.location.hash = hash
+  const target = hash ? hash.replace(/^#/, '') || '/' : path
+  window.history.replaceState(null, '', target)
   const base = createMockServices({ now: () => NOW, latencyMs: 0 })
   const merged: AppServices = { ...base, ...services }
   return { ...render(createElement(App, { services: merged, timing: ZERO_TIMING, now: () => NOW })), services: merged }

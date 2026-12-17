@@ -25,7 +25,7 @@ export interface MobileHeaderProps {
  * Brand Logo md + título sans/lg/Semibold + ação Calendar Plus 24. Entrada com `TOPBAR_VARIANTS`.
  * [DADO AUSENTE]: diferença de comportamento entre Action=icon e Action=button — ambos viram `<button>`; `icon` sem fundo de hover/active.
  */
-export function MobileHeader({ action = 'button', actionActive = false, onNewBooking, homeHref = '#/', onHome, className }: MobileHeaderProps) {
+export function MobileHeader({ action = 'button', actionActive = false, onNewBooking, homeHref = '/', onHome, className }: MobileHeaderProps) {
   const copy = ORGANISMS_COPY.mobileHeader
   return (
     <motion.header

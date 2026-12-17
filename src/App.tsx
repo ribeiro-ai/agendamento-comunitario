@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { useState } from 'react'
+import { AppErrorBoundary } from './app/AppErrorBoundary'
 import { AppStateProvider } from './app/AppStateProvider'
 import { useRoute } from './app/route'
 import { TimingContext, type Timing } from './app/timing'
@@ -30,14 +31,16 @@ const systemNow = () => new Date()
 export function App({ services, timing = FEEDBACK_TIMING, now = systemNow }: AppProps) {
   const [resolved] = useState(() => services ?? createServices())
   return (
-    <ServicesProvider services={resolved}>
-      <TimingContext.Provider value={timing}>
-        <AppStateProvider now={now}>
-          <MotionConfig reducedMotion="user">
-            <Shell />
-          </MotionConfig>
-        </AppStateProvider>
-      </TimingContext.Provider>
-    </ServicesProvider>
+    <AppErrorBoundary>
+      <ServicesProvider services={resolved}>
+        <TimingContext.Provider value={timing}>
+          <AppStateProvider now={now}>
+            <MotionConfig reducedMotion="user">
+              <Shell />
+            </MotionConfig>
+          </AppStateProvider>
+        </TimingContext.Provider>
+      </ServicesProvider>
+    </AppErrorBoundary>
   )
 }

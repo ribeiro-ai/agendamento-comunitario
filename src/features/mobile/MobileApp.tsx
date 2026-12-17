@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { routeHref, type Route } from '../../app/route'
 import { LiquidBackground } from '../../components/ui/LiquidBackground'
+import { NotFoundPage } from '../../components/ui/NotFoundPage'
 import { MobileHeader } from '../../components/ui/organisms'
 import { SURFACE_VARIANTS } from '../../styles/motion'
 import { MobileFlow } from './MobileFlow'
@@ -20,10 +21,12 @@ export function MobileApp({ route, navigate }: { route: Route; navigate: (route:
     navigate({ name: 'fluxo', from })
   }
   const inFlow = route.name === 'fluxo'
+  const isNotFound = route.name === 'not-found'
   const goHome = () => {
     setHomeSession((value) => value + 1)
     document.documentElement.scrollTop = 0
   }
+  const viewKey = inFlow ? `fluxo-${session}-${route.from}` : isNotFound ? `404-${route.path}` : `home-${homeSession}`
   return (
     <div className="relative isolate flex min-h-dvh flex-col">
       <LiquidBackground />
@@ -33,14 +36,20 @@ export function MobileApp({ route, navigate }: { route: Route; navigate: (route:
         {/* Sem `initial={false}`: ele bloqueia também as entradas dos filhos (cascata das listas, arcos dos setores) na 1ª página aberta. */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={inFlow ? `fluxo-${session}-${route.from}` : `home-${homeSession}`}
+            key={viewKey}
             variants={SURFACE_VARIANTS}
             initial="enter"
             animate="center"
             exit="exit"
             className="flex min-h-0 flex-1 flex-col"
           >
-            {inFlow ? <MobileFlow from={route.from} onExit={() => navigate({ name: 'home' })} /> : <MobileHome onNewBooking={() => start('lista')} />}
+            {inFlow ? (
+              <MobileFlow from={route.from} onExit={() => navigate({ name: 'home' })} />
+            ) : isNotFound ? (
+              <NotFoundPage path={route.path} onGoHome={() => navigate({ name: 'home' })} />
+            ) : (
+              <MobileHome onNewBooking={() => start('lista')} />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>

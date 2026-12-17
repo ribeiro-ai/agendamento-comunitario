@@ -45,7 +45,7 @@ export interface SidebarProps {
  * · rodapé (gap 4: Configurações + Minimizar menu).
  */
 export function Sidebar(props: SidebarProps) {
-  const { collapsed, onCollapsedChange, sectorsOpen, onSectorsOpenChange, active, activeSector = null, sectorsHref, activeSectorsOverview = false, hrefFor, sectorHref, homeHref = '#/', className } = props
+  const { collapsed, onCollapsedChange, sectorsOpen, onSectorsOpenChange, active, activeSector = null, sectorsHref, activeSectorsOverview = false, hrefFor, sectorHref, homeHref = '/', className } = props
   const copy = ORGANISMS_COPY.sidebar
   const item = (id: SidebarItem, icon: IconComponent) => (
     <NavItem key={id} href={hrefFor(id)} label={copy.items[id]} icon={icon} active={active === id} collapsed={collapsed} />

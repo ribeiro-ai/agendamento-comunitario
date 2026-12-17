@@ -36,7 +36,8 @@ describe('Patient List Row — fileira clicável e Fast check-in', () => {
     await user.click(screen.getByRole('button', { name: ORGANISMS_COPY.confirm.back }))
 
     // Agendamento de outra data: sem check-in rápido e sem borda.
-    window.location.hash = '#/busca'
+    window.history.pushState(null, '', '/busca')
+    window.dispatchEvent(new PopStateEvent('popstate'))
     const header = await screen.findByRole('button', { name: row.expand('Beatriz Souza Martins') })
     expect(screen.queryByRole('button', { name: row.checkIn('Beatriz Souza Martins') })).not.toBeInTheDocument()
     expect(header.querySelector('span.rounded-full')).not.toHaveClass('border')
@@ -118,7 +119,7 @@ describe('Patient List Row — fileira clicável e Fast check-in', () => {
       MOLECULES_COPY.rowActionMenu['new-booking'],
     ])
     await user.click(within(menu).getByRole('menuitem', { name: MOLECULES_COPY.rowActionMenu['new-booking'] }))
-    await waitFor(() => expect(window.location.hash).toBe('#/agendar?paciente=pat-25'))
+    await waitFor(() => expect(`${window.location.pathname}${window.location.search}`).toBe('/agendar?paciente=pat-25'))
   })
 
   it('Editar cadastro abre todos os campos habilitados (sem bloquear nome, WhatsApp, nascimento ou motivo do atendimento)', async () => {

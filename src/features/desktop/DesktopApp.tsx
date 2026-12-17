@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { routeHref, type Route } from '../../app/route'
 import { LG_QUERY, useMediaQuery } from '../../app/useMediaQuery'
 import { LiquidBackground } from '../../components/ui/LiquidBackground'
+import { NotFoundPage } from '../../components/ui/NotFoundPage'
 import { PageHeader } from '../../components/ui/molecules'
 import { Sidebar, type SidebarItem } from '../../components/ui/organisms'
 import { PAGES_COPY } from '../../copy/pages'
@@ -50,6 +51,8 @@ function Page({ route, navigate }: { route: Route; navigate: (route: Route) => v
       return <CalendarPage />
     case 'configuracoes':
       return <PageHeader {...PAGES_COPY.configuracoes} />
+    case 'not-found':
+      return <NotFoundPage path={route.path} onGoHome={() => navigate({ name: 'home' })} />
     default:
       return <PatientsPage key="home" variant="home" navigate={navigate} />
   }

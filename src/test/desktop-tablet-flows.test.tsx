@@ -110,7 +110,7 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     expect(await axeViolations(container)).toEqual([])
     await user.click(screen.getByRole('button', { name: MOLECULES_COPY.patientRow.schedule }))
     expect(await screen.findByDisplayValue('Beatriz Souza Lima')).toBe(screen.getByLabelText(F.name))
-    expect(window.location.hash).toBe('#/agendar?paciente=pat-25')
+    expect(`${window.location.pathname}${window.location.search}`).toBe('/agendar?paciente=pat-25')
   })
 
   it('Busca sem resultados exibe o Empty State', async () => {
