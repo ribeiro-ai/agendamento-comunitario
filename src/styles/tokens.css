@@ -1,0 +1,366 @@
+/*
+ * GERADO por scripts/generate-tokens.mjs — NÃO EDITAR À MÃO.
+ * Fonte: tokens/figma-tokens.json (Secretaria Comunitária (White-Label · NDA), nó 2001:20).
+ * Variáveis: Primitives 158, Color 77, Typography 38, Scale 55. Text Styles 27. Effect Styles 26.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Color · mode Light */
+:root {
+  --bg-base: #ffffff; /* color/neutral/white */
+  --bg-subtle: #f8fafc; /* color/neutral/50 */
+  --bg-muted: #f1f5f9; /* color/neutral/100 */
+  --bg-inverse: #020618; /* color/neutral/950 */
+  --bg-surface-l1: #ffffff; /* color/neutral/white */
+  --bg-surface-l2: #f8fafc; /* color/neutral/50 */
+  --bg-surface-l3: #f1f5f9; /* color/neutral/100 */
+  --fg-primary: #0f172b; /* color/neutral/900 */
+  --fg-positive: #007a55; /* color/emerald/700 */
+  --fg-warning: #973c00; /* color/amber/800 */
+  --fg-destructive: #c10007; /* color/red/700 */
+  --fg-service-bem-estar: #00bc7d; /* color/emerald/500 */
+  --fg-service-saude-fisica: #fe9a00; /* color/amber/500 */
+  --fg-service-psicologia: #f6339a; /* color/pink/500 */
+  --fg-service-reabilitacao: #00a6f4; /* color/sky/500 */
+  --fg-service-assistencia-social: #8e51ff; /* color/violet/500 */
+  --fg-on-primary: #ffffff; /* color/neutral/white */
+  --fg-on-secondary: #0f172b; /* color/neutral/900 */
+  --fg-on-selection: #1447e6; /* color/brand/700 */
+  --fg-on-destructive: #ffffff; /* color/neutral/white */
+  --fg-secondary: #45556c; /* color/neutral/600 */
+  --fg-muted: #62748e; /* color/neutral/500 */
+  --fg-disabled: #90a1b9; /* color/neutral/400 */
+  --fg-inverse: #ffffff; /* color/neutral/white */
+  --bg-action-primary: #155dfc; /* color/brand/600 */
+  --bg-action-secondary: #f1f5f9; /* color/neutral/100 */
+  --bg-action-secondary-hover: #e2e8f0; /* color/neutral/200 */
+  --bg-action-secondary-active: #cad5e2; /* color/neutral/300 */
+  --bg-action-secondary-disabled: #f1f5f9; /* color/neutral/100 */
+  --bg-action-selection: #eff6ff; /* color/brand/50 */
+  --bg-action-selection-hover: #dbeafe; /* color/brand/100 */
+  --bd-selection: #bedbff; /* color/brand/200 */
+  --bg-action-selection-disabled: #f1f5f9; /* color/neutral/100 */
+  --bg-action-primary-hover: #1447e6; /* color/brand/700 */
+  --bg-action-primary-active: #193cb8; /* color/brand/800 */
+  --bg-action-primary-disabled: #bedbff; /* color/brand/200 */
+  --bg-action-destructive: #e7000b; /* color/red/600 */
+  --bg-action-destructive-hover: #c10007; /* color/red/700 */
+  --bg-action-destructive-active: #82181a; /* color/red/900 */
+  --bd-default: #cad5e2; /* color/neutral/300 */
+  --bd-subtle: #e2e8f0; /* color/neutral/200 */
+  --bd-strong: #62748e; /* color/neutral/500 */
+  --bd-brand: #155dfc; /* color/brand/600 */
+  --bd-positive: #00d492; /* color/emerald/400 */
+  --bd-warning: #ffb900; /* color/amber/400 */
+  --bd-destructive: #ff6467; /* color/red/400 */
+  --rg-focus: #51a2ff; /* color/brand/400 */
+  --bg-overlay-scrim: #02061880; /* color/alpha/neutral/50 */
+  --bg-overlay-subtle: #0206180d; /* color/alpha/neutral/5 */
+  --rg-destructive: #e7000b; /* color/red/600 */
+  --bg-service-bem-estar: #ecfdf5; /* color/emerald/50 */
+  --bg-service-saude-fisica: #fffbeb; /* color/amber/50 */
+  --bg-service-psicologia: #fdf2f8; /* color/pink/50 */
+  --bg-service-reabilitacao: #f0f9ff; /* color/sky/50 */
+  --bg-service-assistencia-social: #f5f3ff; /* color/violet/50 */
+  --bg-status-destructive-subtle: #fef2f2; /* color/red/50 */
+  --bd-service-bem-estar: #00bc7d; /* color/emerald/500 */
+  --bd-service-saude-fisica: #fe9a00; /* color/amber/500 */
+  --bd-service-psicologia: #f6339a; /* color/pink/500 */
+  --bd-service-reabilitacao: #00a6f4; /* color/sky/500 */
+  --bd-service-assistencia-social: #8e51ff; /* color/violet/500 */
+  --bg-status-warning-subtle: #fffbeb; /* color/amber/50 */
+  --bg-status-positive-subtle: #ecfdf5; /* color/emerald/50 */
+  --bg-service-bar-bem-estar: #00bc7d; /* color/emerald/500 */
+  --bg-service-bar-subtle-bem-estar: #a4f4cf; /* color/emerald/200 */
+  --bg-service-bar-saude-fisica: #fe9a00; /* color/amber/500 */
+  --bg-service-bar-subtle-saude-fisica: #fee685; /* color/amber/200 */
+  --bg-service-bar-psicologia: #f6339a; /* color/pink/500 */
+  --bg-service-bar-subtle-psicologia: #fccee8; /* color/pink/200 */
+  --bg-service-bar-reabilitacao: #00a6f4; /* color/sky/500 */
+  --bg-service-bar-subtle-reabilitacao: #b8e6fe; /* color/sky/200 */
+  --bg-service-bar-assistencia-social: #8e51ff; /* color/violet/500 */
+  --bg-service-bar-subtle-assistencia-social: #ddd6ff; /* color/violet/200 */
+  --bg-status-info: #00a6f4; /* color/sky/500 */
+  --bg-status-positive: #00bc7d; /* color/emerald/500 */
+  --bg-status-warning: #fe9a00; /* color/amber/500 */
+  --bg-status-brand: #155dfc; /* color/brand/600 */
+}
+
+/* Color · mode Dark */
+.dark {
+  --bg-base: #020618; /* color/neutral/950 */
+  --bg-subtle: #0f172b; /* color/neutral/900 */
+  --bg-muted: #1d293d; /* color/neutral/800 */
+  --bg-inverse: #f8fafc; /* color/neutral/50 */
+  --bg-surface-l1: #0f172b; /* color/neutral/900 */
+  --bg-surface-l2: #1d293d; /* color/neutral/800 */
+  --bg-surface-l3: #314158; /* color/neutral/700 */
+  --fg-primary: #f8fafc; /* color/neutral/50 */
+  --fg-positive: #00d492; /* color/emerald/400 */
+  --fg-warning: #ffb900; /* color/amber/400 */
+  --fg-destructive: #ff6467; /* color/red/400 */
+  --fg-service-bem-estar: #00d492; /* color/emerald/400 */
+  --fg-service-saude-fisica: #ffb900; /* color/amber/400 */
+  --fg-service-psicologia: #fb64b6; /* color/pink/400 */
+  --fg-service-reabilitacao: #00bcff; /* color/sky/400 */
+  --fg-service-assistencia-social: #a684ff; /* color/violet/400 */
+  --fg-on-primary: #020618; /* color/neutral/950 */
+  --fg-on-secondary: #f8fafc; /* color/neutral/50 */
+  --fg-on-selection: #51a2ff; /* color/brand/400 */
+  --fg-on-destructive: #020618; /* color/neutral/950 */
+  --fg-secondary: #cad5e2; /* color/neutral/300 */
+  --fg-muted: #90a1b9; /* color/neutral/400 */
+  --fg-disabled: #45556c; /* color/neutral/600 */
+  --fg-inverse: #020618; /* color/neutral/950 */
+  --bg-action-primary: #2b7fff; /* color/brand/500 */
+  --bg-action-secondary: #1d293d; /* color/neutral/800 */
+  --bg-action-secondary-hover: #314158; /* color/neutral/700 */
+  --bg-action-secondary-active: #45556c; /* color/neutral/600 */
+  --bg-action-secondary-disabled: #1d293d; /* color/neutral/800 */
+  --bg-action-selection: #0f172b; /* color/neutral/900 */
+  --bg-action-selection-hover: #0f172b; /* color/neutral/900 */
+  --bd-selection: #162456; /* color/brand/950 */
+  --bg-action-selection-disabled: #1d293d; /* color/neutral/800 */
+  --bg-action-primary-hover: #51a2ff; /* color/brand/400 */
+  --bg-action-primary-active: #8ec5ff; /* color/brand/300 */
+  --bg-action-primary-disabled: #1c398e; /* color/brand/900 */
+  --bg-action-destructive: #fb2c36; /* color/red/500 */
+  --bg-action-destructive-hover: #ff6467; /* color/red/400 */
+  --bg-action-destructive-active: #ffa2a2; /* color/red/300 */
+  --bd-default: #314158; /* color/neutral/700 */
+  --bd-subtle: #1d293d; /* color/neutral/800 */
+  --bd-strong: #62748e; /* color/neutral/500 */
+  --bd-brand: #1447e6; /* color/brand/700 */
+  --bd-positive: #007a55; /* color/emerald/700 */
+  --bd-warning: #bb4d00; /* color/amber/700 */
+  --bd-destructive: #c10007; /* color/red/700 */
+  --rg-focus: #51a2ff; /* color/brand/400 */
+  --bg-overlay-scrim: #020618b2; /* color/alpha/neutral/70 */
+  --bg-overlay-subtle: #ffffff0d; /* color/alpha/white/5 */
+  --rg-destructive: #ff6467; /* color/red/400 */
+  --bg-service-bem-estar: #002c22; /* color/emerald/950 */
+  --bg-service-saude-fisica: #461901; /* color/amber/950 */
+  --bg-service-psicologia: #510424; /* color/pink/950 */
+  --bg-service-reabilitacao: #052f4a; /* color/sky/950 */
+  --bg-service-assistencia-social: #2f0d68; /* color/violet/950 */
+  --bg-status-destructive-subtle: #460809; /* color/red/950 */
+  --bd-service-bem-estar: #00d492; /* color/emerald/400 */
+  --bd-service-saude-fisica: #ffb900; /* color/amber/400 */
+  --bd-service-psicologia: #fb64b6; /* color/pink/400 */
+  --bd-service-reabilitacao: #00bcff; /* color/sky/400 */
+  --bd-service-assistencia-social: #a684ff; /* color/violet/400 */
+  --bg-status-warning-subtle: #461901; /* color/amber/950 */
+  --bg-status-positive-subtle: #002c22; /* color/emerald/950 */
+  --bg-service-bar-bem-estar: #00bc7d; /* color/emerald/500 */
+  --bg-service-bar-subtle-bem-estar: #006045; /* color/emerald/800 */
+  --bg-service-bar-saude-fisica: #fe9a00; /* color/amber/500 */
+  --bg-service-bar-subtle-saude-fisica: #973c00; /* color/amber/800 */
+  --bg-service-bar-psicologia: #f6339a; /* color/pink/500 */
+  --bg-service-bar-subtle-psicologia: #a3004c; /* color/pink/800 */
+  --bg-service-bar-reabilitacao: #00a6f4; /* color/sky/500 */
+  --bg-service-bar-subtle-reabilitacao: #00598a; /* color/sky/800 */
+  --bg-service-bar-assistencia-social: #8e51ff; /* color/violet/500 */
+  --bg-service-bar-subtle-assistencia-social: #5d0ec0; /* color/violet/800 */
+  --bg-status-info: #00bcff; /* color/sky/400 */
+  --bg-status-positive: #00d492; /* color/emerald/400 */
+  --bg-status-warning: #ffb900; /* color/amber/400 */
+  --bg-status-brand: #2b7fff; /* color/brand/500 */
+}
+
+/* Namespaces por propriedade = codeSyntax.WEB do Figma (bg-*, text-*, border-*, ring-*) */
+@theme inline {
+  --background-color-base: var(--bg-base);
+  --background-color-subtle: var(--bg-subtle);
+  --background-color-muted: var(--bg-muted);
+  --background-color-inverse: var(--bg-inverse);
+  --background-color-surface-l1: var(--bg-surface-l1);
+  --background-color-surface-l2: var(--bg-surface-l2);
+  --background-color-surface-l3: var(--bg-surface-l3);
+  --text-color-primary: var(--fg-primary);
+  --text-color-positive: var(--fg-positive);
+  --text-color-warning: var(--fg-warning);
+  --text-color-destructive: var(--fg-destructive);
+  --text-color-service-bem-estar: var(--fg-service-bem-estar);
+  --text-color-service-saude-fisica: var(--fg-service-saude-fisica);
+  --text-color-service-psicologia: var(--fg-service-psicologia);
+  --text-color-service-reabilitacao: var(--fg-service-reabilitacao);
+  --text-color-service-assistencia-social: var(--fg-service-assistencia-social);
+  --text-color-on-primary: var(--fg-on-primary);
+  --text-color-on-secondary: var(--fg-on-secondary);
+  --text-color-on-selection: var(--fg-on-selection);
+  --text-color-on-destructive: var(--fg-on-destructive);
+  --text-color-secondary: var(--fg-secondary);
+  --text-color-muted: var(--fg-muted);
+  --text-color-disabled: var(--fg-disabled);
+  --text-color-inverse: var(--fg-inverse);
+  --background-color-action-primary: var(--bg-action-primary);
+  --background-color-action-secondary: var(--bg-action-secondary);
+  --background-color-action-secondary-hover: var(--bg-action-secondary-hover);
+  --background-color-action-secondary-active: var(--bg-action-secondary-active);
+  --background-color-action-secondary-disabled: var(--bg-action-secondary-disabled);
+  --background-color-action-selection: var(--bg-action-selection);
+  --background-color-action-selection-hover: var(--bg-action-selection-hover);
+  --border-color-selection: var(--bd-selection);
+  --background-color-action-selection-disabled: var(--bg-action-selection-disabled);
+  --background-color-action-primary-hover: var(--bg-action-primary-hover);
+  --background-color-action-primary-active: var(--bg-action-primary-active);
+  --background-color-action-primary-disabled: var(--bg-action-primary-disabled);
+  --background-color-action-destructive: var(--bg-action-destructive);
+  --background-color-action-destructive-hover: var(--bg-action-destructive-hover);
+  --background-color-action-destructive-active: var(--bg-action-destructive-active);
+  --border-color-default: var(--bd-default);
+  --border-color-subtle: var(--bd-subtle);
+  --border-color-strong: var(--bd-strong);
+  --border-color-brand: var(--bd-brand);
+  --border-color-positive: var(--bd-positive);
+  --border-color-warning: var(--bd-warning);
+  --border-color-destructive: var(--bd-destructive);
+  --ring-color-focus: var(--rg-focus);
+  --background-color-overlay-scrim: var(--bg-overlay-scrim);
+  --background-color-overlay-subtle: var(--bg-overlay-subtle);
+  --ring-color-destructive: var(--rg-destructive);
+  --background-color-service-bem-estar: var(--bg-service-bem-estar);
+  --background-color-service-saude-fisica: var(--bg-service-saude-fisica);
+  --background-color-service-psicologia: var(--bg-service-psicologia);
+  --background-color-service-reabilitacao: var(--bg-service-reabilitacao);
+  --background-color-service-assistencia-social: var(--bg-service-assistencia-social);
+  --background-color-status-destructive-subtle: var(--bg-status-destructive-subtle);
+  --border-color-service-bem-estar: var(--bd-service-bem-estar);
+  --border-color-service-saude-fisica: var(--bd-service-saude-fisica);
+  --border-color-service-psicologia: var(--bd-service-psicologia);
+  --border-color-service-reabilitacao: var(--bd-service-reabilitacao);
+  --border-color-service-assistencia-social: var(--bd-service-assistencia-social);
+  --background-color-status-warning-subtle: var(--bg-status-warning-subtle);
+  --background-color-status-positive-subtle: var(--bg-status-positive-subtle);
+  --background-color-service-bar-bem-estar: var(--bg-service-bar-bem-estar);
+  --background-color-service-bar-subtle-bem-estar: var(--bg-service-bar-subtle-bem-estar);
+  --background-color-service-bar-saude-fisica: var(--bg-service-bar-saude-fisica);
+  --background-color-service-bar-subtle-saude-fisica: var(--bg-service-bar-subtle-saude-fisica);
+  --background-color-service-bar-psicologia: var(--bg-service-bar-psicologia);
+  --background-color-service-bar-subtle-psicologia: var(--bg-service-bar-subtle-psicologia);
+  --background-color-service-bar-reabilitacao: var(--bg-service-bar-reabilitacao);
+  --background-color-service-bar-subtle-reabilitacao: var(--bg-service-bar-subtle-reabilitacao);
+  --background-color-service-bar-assistencia-social: var(--bg-service-bar-assistencia-social);
+  --background-color-service-bar-subtle-assistencia-social: var(--bg-service-bar-subtle-assistencia-social);
+  --background-color-status-info: var(--bg-status-info);
+  --background-color-status-positive: var(--bg-status-positive);
+  --background-color-status-warning: var(--bg-status-warning);
+  --background-color-status-brand: var(--bg-status-brand);
+  --shadow-ring-focus: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--rg-focus);
+  --shadow-ring-destructive: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--rg-destructive);
+}
+
+@theme {
+  --color-*: initial;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", ui-serif, serif;
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+  --text-9xl: 8rem;
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl--line-height: 3rem;
+  --text-6xl--line-height: 3.75rem;
+  --text-7xl--line-height: 4.5rem;
+  --text-8xl--line-height: 6rem;
+  --text-9xl--line-height: 8rem;
+  --text-display: 2rem;
+  --text-8xl--letter-spacing: -0.025em;
+  --text-7xl--letter-spacing: -0.025em;
+  --text-6xl--letter-spacing: -0.025em;
+  --text-5xl--letter-spacing: -0.025em;
+  --text-4xl--letter-spacing: -0.025em;
+  --text-3xl--letter-spacing: -0.025em;
+  --text-2xl--letter-spacing: -0.025em;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.025em;
+
+  --spacing: 0.25rem;
+  --container-3xs: 16rem;
+  --container-2xs: 18rem;
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-2xs: 0 1px 0 0 #0000000d;
+  --shadow-xs: 0 1px 2px 0 #0000000d;
+  --shadow-sm: 0 1px 3px 0 #0000001a, 0 1px 2px 0 #0000001a;
+  --shadow-md: 0 4px 6px 0 #0000001a, 0 2px 4px 0 #0000001a;
+  --shadow-lg: 0 10px 15px 0 #0000001a, 0 4px 6px 0 #0000001a;
+  --shadow-xl: 0 20px 25px 0 #0000001a, 0 8px 10px 0 #0000001a;
+  --shadow-2xl: 0 25px 50px 0 #00000040;
+  --inset-shadow-2xs: inset 0 1px 0 0 #0000000d;
+  --inset-shadow-xs: inset 0 1px 1px 0 #0000000d;
+  --inset-shadow-sm: inset 0 2px 4px 0 #0000000d;
+  --drop-shadow-xs: 0 1px 1px #0000000d;
+  --drop-shadow-sm: 0 1px 2px #00000026;
+  --drop-shadow-md: 0 3px 3px #0000001f;
+  --drop-shadow-lg: 0 4px 4px #00000026;
+  --drop-shadow-xl: 0 9px 7px #0000001a;
+  --drop-shadow-2xl: 0 25px 25px #00000026;
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+  --shadow-glass: 0 20px 25px 0 #0000001a, 0 8px 10px 0 #0000001a, inset 0 1px 0 0 #ffffffe5;
+  --blur-glass: 20px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-color-primary);
+    background-color: var(--background-color-subtle);
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+}
