@@ -34,7 +34,7 @@ export function MobileHeader({ action = 'button', actionActive = false, onNewBoo
       animate="center"
       className={cn('flex h-16 min-h-14 items-center justify-between gap-3 border-b border-subtle bg-surface-l3 px-4', className)}
     >
-      <a href={homeHref} onClick={onHome} aria-label={copy.homeLink} className={cn('inline-flex shrink-0 rounded-full', FOCUS_RING)}>
+      <a href={homeHref} onClick={onHome} aria-label={copy.homeLink} className={cn('inline-flex shrink-0 rounded-xl', FOCUS_RING)}>
         <BrandLogo size="md" decorative />
       </a>
       <h1 className="text-lg font-semibold text-primary">{copy.title}</h1>
