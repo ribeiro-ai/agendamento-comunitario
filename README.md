@@ -1,5 +1,7 @@
 # Secretaria — Atendimento Comunitário (Case White-Label)
 
+**Demo ao vivo:** https://agendamento-fraternidade.gabrielribeirodesign.com
+
 > **Demo Interativa de Portfólio (Sem Banco de Dados):**  
 > Este repositório serve como **demonstração interativa de UX, UI, fluxos, responsividade e micro-interações** para validação técnica e avaliação de portfólio/recrutamento. Toda a aplicação opera **100% no cliente com dados simulados em memória** (`src/services/mock`), **sem vínculo com banco de dados, autenticação real ou APIs externas** — qualquer alteração (check-ins, novos cadastros, agendamentos ou cancelamentos) é reiniciada ao recarregar a página.
 
