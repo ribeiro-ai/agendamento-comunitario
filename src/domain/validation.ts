@@ -106,13 +106,11 @@ export function maskWhatsAppMasked(last4: string): string {
   return `(**) *****-${onlyDigits(last4).slice(-4)}`
 }
 
-/* ---------- Prefixo do CPF (exceção sem celular na secretaria) ---------- */
+/* ---------- Documento de identificação (exceção sem celular na secretaria) ---------- */
 
-/** Máscara progressiva `XXX.XX` (5 primeiros dígitos do CPF). */
+/** Máscara progressiva de 5 primeiros dígitos do documento de identificação (CPF, CNH, RG etc.). */
 export function maskCpfPrefix(value: string): string {
-  const digits = onlyDigits(value).slice(0, 5)
-  if (digits.length <= 3) return digits
-  return `${digits.slice(0, 3)}.${digits.slice(3)}`
+  return onlyDigits(value).slice(0, 5)
 }
 
 export function validateCpfPrefix(value: string): ValidationErrorKey | null {
@@ -122,13 +120,12 @@ export function validateCpfPrefix(value: string): ValidationErrorKey | null {
   return null
 }
 
-/** Exibição resumida na listagem e no CSV: `**** 3150` ou `CPF 482.19***`. */
+/** Exibição resumida na listagem e no CSV: `**** 3150` ou `Doc. 48219***`. */
 export function maskIdentifierSummary(value: string, kind: ContactKind = 'whatsapp'): string {
   const digits = onlyDigits(value)
   if (kind === 'cpfPrefix') {
     const prefix = digits.slice(0, 5)
-    if (prefix.length <= 3) return `CPF ${prefix}***`
-    return `CPF ${prefix.slice(0, 3)}.${prefix.slice(3)}***`
+    return `Doc. ${prefix}***`
   }
   return maskPhoneLast4(digits)
 }

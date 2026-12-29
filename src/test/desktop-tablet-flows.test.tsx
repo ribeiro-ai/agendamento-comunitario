@@ -301,13 +301,14 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     expect(await screen.findByRole('heading', { name: PAGES_COPY.setores.title })).toBeInTheDocument()
   })
 
-  it('Agendar sem celular: alterna para os 5 primeiros dígitos do CPF e conclui em Assistência Social', async () => {
+  it('Agendar sem celular: alterna para os 5 primeiros dígitos do documento pelo seletor do campo e conclui em Assistência Social', async () => {
     const user = userEvent.setup()
     const { container } = renderApp({ width: DESKTOP, hash: '#/agendar' })
     await user.type(screen.getByLabelText(F.name), 'José Carlos Mendes')
-    await user.click(screen.getByRole('button', { name: F.switchToCpf }))
+    await user.click(screen.getByRole('button', { name: F.contactKindAria }))
+    await user.click(await screen.findByRole('menuitemradio', { name: F.contactKindOptionDocument }))
     await user.type(screen.getByLabelText(F.cpfPrefix), '39145')
-    expect(screen.getByLabelText(F.cpfPrefix)).toHaveValue('391.45')
+    expect(screen.getByLabelText(F.cpfPrefix)).toHaveValue('39145')
     await user.type(screen.getByLabelText(F.birth), '10051970')
     await user.click(screen.getByRole('button', { name: new RegExp(F.sectorPlaceholder) }))
     await user.click(await screen.findByRole('menuitemradio', { name: /Assistência Social/ }))

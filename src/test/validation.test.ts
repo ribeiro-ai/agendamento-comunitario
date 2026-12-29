@@ -35,13 +35,13 @@ describe('validation', () => {
     expect(maskPhoneLast4('3150')).toBe('**** 3150')
   })
 
-  it('prefixo do CPF: máscara XXX.XX, exatamente 5 dígitos e resumo formatado', () => {
-    expect(maskCpfPrefix('48219999')).toBe('482.19')
+  it('prefixo de documento: exatamente 5 dígitos e resumo formatado', () => {
+    expect(maskCpfPrefix('48219999')).toBe('48219')
     expect(maskCpfPrefix('482')).toBe('482')
     expect(validateCpfPrefix('')).toBe('cpfPrefixRequired')
-    expect(validateCpfPrefix('482.1')).toBe('cpfPrefixInvalid')
-    expect(validateCpfPrefix('482.19')).toBeNull()
-    expect(maskIdentifierSummary('48219', 'cpfPrefix')).toBe('CPF 482.19***')
+    expect(validateCpfPrefix('4821')).toBe('cpfPrefixInvalid')
+    expect(validateCpfPrefix('48219')).toBeNull()
+    expect(maskIdentifierSummary('48219', 'cpfPrefix')).toBe('Doc. 48219***')
     expect(maskIdentifierSummary('3150', 'whatsapp')).toBe('**** 3150')
   })
 

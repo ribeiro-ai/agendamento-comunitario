@@ -86,6 +86,12 @@ export function useBookingForm() {
       date: dateField.error,
     },
     name: { onValueChange: (v: string) => (setName(v), nameField.reward(v)), onBlur: () => nameField.punish(name) },
+    selectContactKind(next: ContactKind) {
+      if (next === contactKind) return
+      setContactKind(next)
+      whatsappField.reset()
+      cpfPrefixField.reset()
+    },
     toggleContactKind() {
       const next: ContactKind = contactKind === 'whatsapp' ? 'cpfPrefix' : 'whatsapp'
       setContactKind(next)

@@ -8,7 +8,7 @@ import { cn } from '../../components/ui/cn'
 import { Button } from '../../components/ui/Button'
 import { IconCaretRight, IconVoltar, SECTOR_ICON } from '../../components/ui/icons'
 import { SECTOR_STYLE } from '../../components/ui/sectorStyles'
-import { DateSelectorGroup, SelectField, SelectMenu, TextField } from '../../components/ui/molecules'
+import { ContactField, DateSelectorGroup, SelectField, SelectMenu, TextField } from '../../components/ui/molecules'
 import { ModalConfirm, ModalDiscard, ModalFeedback } from '../../components/ui/organisms'
 import { Reveal } from '../../components/ui/Reveal'
 import { PAGES_COPY } from '../../copy/pages'
@@ -79,37 +79,26 @@ export function BookingFormPage({ patientId, intent = 'book', navigate }: { pati
                 {...form.name}
               />
             </motion.div>
-            <motion.div {...blockMotion(2)} className="flex flex-col gap-1.5">
-              {form.contactKind === 'cpfPrefix' ? (
-                <TextField
-                  label={copy.cpfPrefix}
-                  placeholder={copy.cpfPrefixPlaceholder}
-                  value={values.cpfPrefix}
-                  helper={helper(Boolean(values.cpfPrefix), copy.cpfPrefixHelper)}
-                  error={errors.cpfPrefix}
-                  filled={rescheduling}
-                  inputMode="numeric"
-                  {...form.cpfPrefix}
-                />
-              ) : (
-                <TextField
-                  label={copy.whatsapp}
-                  placeholder={copy.whatsappPlaceholder}
-                  value={values.whatsapp}
-                  helper={helper(Boolean(values.whatsapp), copy.whatsappHelper)}
-                  error={errors.whatsapp}
-                  filled={rescheduling}
-                  inputMode="tel"
-                  {...form.whatsapp}
-                />
-              )}
-              <button
-                type="button"
-                onClick={form.toggleContactKind}
-                className="self-start rounded-md text-xs font-medium text-link underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-              >
-                {form.contactKind === 'cpfPrefix' ? copy.switchToWhatsapp : copy.switchToCpf}
-              </button>
+            <motion.div {...blockMotion(2)}>
+              <ContactField
+                contactKind={form.contactKind}
+                onContactKindChange={form.selectContactKind}
+                activeKindLabel={form.contactKind === 'cpfPrefix' ? copy.contactKindShortDocument : copy.contactKindShortWhatsapp}
+                selectorAriaLabel={copy.contactKindAria}
+                kindOptions={{ whatsapp: copy.contactKindOptionWhatsapp, document: copy.contactKindOptionDocument }}
+                label={form.contactKind === 'cpfPrefix' ? copy.cpfPrefix : copy.whatsapp}
+                placeholder={form.contactKind === 'cpfPrefix' ? copy.cpfPrefixPlaceholder : copy.whatsappPlaceholder}
+                value={form.contactKind === 'cpfPrefix' ? values.cpfPrefix : values.whatsapp}
+                helper={
+                  form.contactKind === 'cpfPrefix'
+                    ? helper(Boolean(values.cpfPrefix), copy.cpfPrefixHelper)
+                    : helper(Boolean(values.whatsapp), copy.whatsappHelper)
+                }
+                error={form.contactKind === 'cpfPrefix' ? errors.cpfPrefix : errors.whatsapp}
+                filled={rescheduling}
+                inputMode={form.contactKind === 'cpfPrefix' ? 'numeric' : 'tel'}
+                {...(form.contactKind === 'cpfPrefix' ? form.cpfPrefix : form.whatsapp)}
+              />
             </motion.div>
             <motion.div {...blockMotion(3)}>
               <TextField
