@@ -41,7 +41,7 @@ describe('validation', () => {
     expect(validateCpfPrefix('')).toBe('cpfPrefixRequired')
     expect(validateCpfPrefix('4821')).toBe('cpfPrefixInvalid')
     expect(validateCpfPrefix('48219')).toBeNull()
-    expect(maskIdentifierSummary('48219', 'cpfPrefix')).toBe('Doc. 48219***')
+    expect(maskIdentifierSummary('48219', 'cpfPrefix')).toBe('48219 ****')
     expect(maskIdentifierSummary('3150', 'whatsapp')).toBe('**** 3150')
   })
 

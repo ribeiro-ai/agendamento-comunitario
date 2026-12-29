@@ -120,12 +120,12 @@ export function validateCpfPrefix(value: string): ValidationErrorKey | null {
   return null
 }
 
-/** Exibição resumida na listagem e no CSV: `**** 3150` ou `Doc. 48219***`. */
+/** Exibição resumida na listagem e no CSV: `**** 3150` (WhatsApp) ou `48219 ****` (documento). */
 export function maskIdentifierSummary(value: string, kind: ContactKind = 'whatsapp'): string {
   const digits = onlyDigits(value)
   if (kind === 'cpfPrefix') {
     const prefix = digits.slice(0, 5)
-    return `Doc. ${prefix}***`
+    return `${prefix} ****`
   }
   return maskPhoneLast4(digits)
 }
