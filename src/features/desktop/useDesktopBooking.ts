@@ -29,8 +29,18 @@ export function useDesktopBooking(patientId: string | null, edit = false, onSave
   const [loadedId, setLoadedId] = useState<string | null>(null)
   if (patient && loadedId !== patient.patient.id) {
     setLoadedId(patient.patient.id)
-    form.loadPatient(patient.patient.fullName, patient.patient.birthDate, patient.patient.phoneLast4)
+    form.loadPatient(patient.patient.fullName, patient.patient.birthDate, patient.patient.phoneLast4, patient.patient.contactKind)
     if (patient.activeBooking) form.loadBooking(patient.activeBooking)
+  }
+
+  const contactChanges = () => {
+    if (form.contactKind === 'cpfPrefix' && form.hasNewCpfPrefix()) {
+      return { contactKind: 'cpfPrefix' as const, cpfPrefix: form.values.cpfPrefix }
+    }
+    if (form.contactKind === 'whatsapp' && form.hasNewWhatsApp()) {
+      return { contactKind: 'whatsapp' as const, whatsapp: form.values.whatsapp }
+    }
+    return {}
   }
 
   const savePatientOnly = async () => {
@@ -40,7 +50,7 @@ export function useDesktopBooking(patientId: string | null, edit = false, onSave
       const changes = {
         fullName: collapseSpaces(form.values.name),
         birthDate: birthdateToIso(parseBirthdate(form.values.birth)),
-        ...(form.hasNewWhatsApp() ? { whatsapp: form.values.whatsapp } : {}),
+        ...contactChanges(),
       }
       await withMinDuration(services.patients.update(patient.patient.id, changes), timing.minButtonActionMs)
       touch()
@@ -71,7 +81,7 @@ export function useDesktopBooking(patientId: string | null, edit = false, onSave
           const changes = {
             fullName: collapseSpaces(form.values.name),
             birthDate: birthdateToIso(parseBirthdate(form.values.birth)),
-            ...(form.hasNewWhatsApp() ? { whatsapp: form.values.whatsapp } : {}),
+            ...contactChanges(),
           }
           person = await services.patients.update(person.id, changes)
         }

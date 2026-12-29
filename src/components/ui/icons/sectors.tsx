@@ -21,10 +21,17 @@ export const IconServicoPsicologia = createIcon('IconServicoPsicologia', 16, 16,
   </>
 ))
 
-/** Figma `Icon / Serviço / Reabilitação` — 16×16. */
-export const IconServicoReabilitacao = createIcon('IconServicoReabilitacao', 16, 16, () => (
+/** Figma `Icon / Serviço / Reabilitação` — Lucide `compass` (24×24). */
+export const IconServicoReabilitacao = createIcon('IconServicoReabilitacao', 24, 24, () => (
   <>
-    <path d="M8 13.25V7.125M8 7.125C8 6.31251 8.22625 5.51607 8.6534 4.82493C9.08055 4.13378 9.69173 3.57524 10.4184 3.21188C11.1452 2.84853 11.9587 2.69471 12.7679 2.76768C13.5771 2.84065 14.35 3.13751 15 3.625C15 4.43749 14.7737 5.23393 14.3466 5.92508C13.9194 6.61622 13.3083 7.17476 12.5816 7.53812C11.8548 7.90148 11.0413 8.05529 10.2321 7.98232C9.42289 7.90936 8.64999 7.6125 8 7.125ZM8 8.875C8 8.06251 7.77375 7.26607 7.3466 6.57493C6.91945 5.88378 6.30827 5.32524 5.58156 4.96188C4.85485 4.59853 4.04131 4.44471 3.2321 4.51768C2.42289 4.59065 1.64999 4.88751 1 5.375C1 6.18749 1.22625 6.98393 1.6534 7.67508C2.08055 8.36622 2.69173 8.92476 3.41844 9.28812C4.14515 9.65148 4.95869 9.80529 5.7679 9.73232C6.57711 9.65936 7.35001 9.3625 8 8.875Z" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
+    <circle cx="12" cy="12" r="10" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
+    <path
+      d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke="currentColor"
+    />
   </>
 ))
 

@@ -15,6 +15,8 @@ export interface PatientListRowProps extends PatientRowDetailsProps {
   onExpandedChange: (expanded: boolean) => void
   /** Só quando o check-in rápido está disponível hoje; define também a borda do badge. */
   onQuickCheckIn?: () => void
+  /** Só quando o check-in de hoje já foi confirmado e pode ser desfeito direto no badge. */
+  onUndoCheckIn?: () => void
   /** Subtítulo exibido apenas na linha recolhida (padrão: `maskedPhone`). */
   subtitle?: string
   /** Posição na lista: entrada em cascata (`listItemMotion`) só na montagem do item. */
@@ -29,10 +31,12 @@ export interface PatientListRowProps extends PatientRowDetailsProps {
  * Interação: toda a área do cabeçalho (nome, espaço vazio e o círculo com caret) é um único `<button aria-expanded>`;
  * o check-in rápido (ícone do setor sem borda → Fast check-in 4014:15235) é um botão irmão à esquerda e não expande a linha.
  */
-export function PatientListRow({ name, checkedIn = false, stripe = 'base', expanded, onExpandedChange, onQuickCheckIn, subtitle, cascadeIndex, className, ...details }: PatientListRowProps) {
+export function PatientListRow({ name, checkedIn = false, stripe = 'base', expanded, onExpandedChange, onQuickCheckIn, onUndoCheckIn, subtitle, cascadeIndex, className, ...details }: PatientListRowProps) {
   const detailsId = useId()
   const copy = MOLECULES_COPY.patientRow
   const quickCheckIn = Boolean(details.sector && !checkedIn && onQuickCheckIn)
+  const quickUndo = Boolean(details.sector && checkedIn && onUndoCheckIn)
+  const badgeAction = quickCheckIn ? onQuickCheckIn : quickUndo ? onUndoCheckIn : undefined
   const badge = <AttendanceBadge sector={details.sector} checkedIn={checkedIn} checkInAvailable={quickCheckIn} size={expanded ? 'lg' : 'md'} />
   return (
     <motion.li
@@ -44,14 +48,15 @@ export function PatientListRow({ name, checkedIn = false, stripe = 'base', expan
       )}
     >
       <div className={cn('flex items-center', expanded ? 'gap-5' : 'gap-4')}>
-        {quickCheckIn && (
+        {badgeAction && (
           <button
             type="button"
-            aria-label={copy.checkIn(name)}
-            data-quick-check-in
+            aria-label={quickUndo ? copy.undoCheckIn(name) : copy.checkIn(name)}
+            data-quick-check-in={quickCheckIn ? '' : undefined}
+            data-quick-undo={quickUndo ? '' : undefined}
             onClick={(event) => {
               event.stopPropagation()
-              onQuickCheckIn?.()
+              badgeAction()
             }}
             className={cn('inline-flex shrink-0 cursor-pointer rounded-full transition-[transform,box-shadow] hover:scale-105 hover:shadow-md active:scale-95', FOCUS_RING)}
           >
@@ -66,7 +71,7 @@ export function PatientListRow({ name, checkedIn = false, stripe = 'base', expan
           onClick={() => onExpandedChange(!expanded)}
           className={cn('group flex min-w-0 flex-1 cursor-pointer items-center rounded-lg text-left', expanded ? 'gap-5' : 'gap-4', FOCUS_RING)}
         >
-          {!quickCheckIn && badge}
+          {!badgeAction && badge}
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             {expanded ? (
               <>

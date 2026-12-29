@@ -5,6 +5,7 @@ import { FLOWS_COPY } from '../copy/flows'
 import { MOLECULES_COPY } from '../copy/molecules'
 import { ORGANISMS_COPY } from '../copy/organisms'
 import { PAGES_COPY } from '../copy/pages'
+import { UI_COPY } from '../copy/ui'
 import { ServiceError } from '../domain/types'
 import { createMockServices } from '../services/mock'
 import { axeViolations } from './axe'
@@ -92,6 +93,32 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
   })
 
+  it('Home: após check-in e filtro de setor, clicar em Desfazer check-in abre confirmação e restaura pendente sem expandir a linha', async () => {
+    const user = userEvent.setup()
+    renderApp({ width: DESKTOP })
+    await user.click(await screen.findByRole('button', { name: MOLECULES_COPY.patientRow.checkIn('Carlos Eduardo Pires') }))
+    const checkInDialog = screen.getByRole('dialog', { name: ORGANISMS_COPY.confirm.title })
+    await user.click(within(checkInDialog).getByRole('button', { name: ORGANISMS_COPY.confirm.confirm }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByText('Carlos Eduardo Pires')).not.toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: UI_COPY.allSectors }))
+    await user.click(await screen.findByRole('menuitemradio', { name: /Orientação de Saúde/ }))
+    const undoBtn = await screen.findByRole('button', { name: MOLECULES_COPY.patientRow.undoCheckIn('Carlos Eduardo Pires') })
+    expect(undoBtn).toHaveAttribute('data-quick-undo')
+    await user.click(undoBtn)
+
+    expect(screen.getByRole('button', { name: MOLECULES_COPY.patientRow.expand('Carlos Eduardo Pires') })).toHaveAttribute('aria-expanded', 'false')
+    const undoDialog = screen.getByRole('dialog', { name: FLOWS_COPY.undoCheckIn.title })
+    expect(await axeViolations(undoDialog)).toEqual([])
+    await user.click(within(undoDialog).getByRole('button', { name: FLOWS_COPY.undoCheckIn.confirm }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+
+    expect(await screen.findByRole('button', { name: MOLECULES_COPY.patientRow.checkIn('Carlos Eduardo Pires') })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: MOLECULES_COPY.patientRow.undoCheckIn('Carlos Eduardo Pires') })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: MOLECULES_COPY.patientRow.expand('Carlos Eduardo Pires') })).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('Sidebar: clicar em Setores abre a Visão Geral de Setores', async () => {
     const user = userEvent.setup()
     renderApp({ width: DESKTOP })
@@ -125,12 +152,12 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     const { container } = renderApp({ width: DESKTOP, hash: '#/agendar' })
     await user.click(screen.getByRole('button', { name: F.submit }))
     expect(screen.getByText('Digite o nome completo.')).toBeInTheDocument()
-    expect(screen.getByText('Selecione um serviço para continuar.')).toBeInTheDocument()
+    expect(screen.getByText('Selecione um setor para continuar.')).toBeInTheDocument()
     await user.type(screen.getByLabelText(F.name), 'Mariana Alves Rocha')
     await user.type(screen.getByLabelText(F.whatsapp), '21987654321')
     await user.type(screen.getByLabelText(F.birth), '14091988')
     await user.click(screen.getByRole('button', { name: new RegExp(F.sectorPlaceholder) }))
-    await user.click(await screen.findByRole('menuitemradio', { name: /Bem-estar/ }))
+    await user.click(await screen.findByRole('menuitemradio', { name: /Apoio Psicológico/ }))
     await user.type(screen.getByLabelText(F.theme), 'Ansiedade e insônia')
     await user.click(await screen.findByRole('radio', { name: '04/03/2027' }))
     expect(await axeViolations(container)).toEqual([])
@@ -149,7 +176,7 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     const scrollTo = vi.fn()
     body.scrollTo = scrollTo
     await user.click(screen.getByRole('button', { name: new RegExp(F.sectorPlaceholder) }))
-    await user.click(await screen.findByRole('menuitemradio', { name: /Bem-estar/ }))
+    await user.click(await screen.findByRole('menuitemradio', { name: /Apoio Psicológico/ }))
     await screen.findByRole('radio', { name: '04/03/2027' })
     await new Promise((resolve) => setTimeout(resolve, 900))
     expect(scrollTo).not.toHaveBeenCalled()
@@ -265,13 +292,33 @@ describe('Fase 6 · Tablet/Desktop-v1.4', () => {
     expect(await axeViolations(container)).toEqual([])
     await user.click(card)
     expect(await screen.findByText('Vera Lúcia Campos')).toBeInTheDocument()
-    expect(screen.getByText('Luto recente')).toBeInTheDocument()
+    expect(screen.getByText('Antônio Carlos Vieira')).toBeInTheDocument()
     await user.click(screen.getByRole('radio', { name: PAGES_COPY.setores.absent }))
     expect(screen.queryByText('Vera Lúcia Campos')).not.toBeInTheDocument()
     expect(screen.getByText('Elisa Andrade Rocha')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: PAGES_COPY.setores.csv })).toBeInTheDocument()
     await user.click(within(screen.getByRole('main')).getByRole('button', { name: PAGES_COPY.setores.back }))
     expect(await screen.findByRole('heading', { name: PAGES_COPY.setores.title })).toBeInTheDocument()
+  })
+
+  it('Agendar sem celular: alterna para os 5 primeiros dígitos do CPF e conclui em Assistência Social', async () => {
+    const user = userEvent.setup()
+    const { container } = renderApp({ width: DESKTOP, hash: '#/agendar' })
+    await user.type(screen.getByLabelText(F.name), 'José Carlos Mendes')
+    await user.click(screen.getByRole('button', { name: F.switchToCpf }))
+    await user.type(screen.getByLabelText(F.cpfPrefix), '39145')
+    expect(screen.getByLabelText(F.cpfPrefix)).toHaveValue('391.45')
+    await user.type(screen.getByLabelText(F.birth), '10051970')
+    await user.click(screen.getByRole('button', { name: new RegExp(F.sectorPlaceholder) }))
+    await user.click(await screen.findByRole('menuitemradio', { name: /Assistência Social/ }))
+    await user.type(screen.getByLabelText(F.theme), 'Orientação social inicial')
+    await user.click(await screen.findByRole('radio', { name: '04/03/2027' }))
+    expect(await axeViolations(container)).toEqual([])
+    await user.click(screen.getByRole('button', { name: F.submit }))
+    const confirm = screen.getByRole('dialog', { name: PAGES_COPY.confirmBooking.title })
+    await user.click(within(confirm).getByRole('button', { name: PAGES_COPY.confirmBooking.confirm }))
+    const done = await screen.findByRole('dialog', { name: ORGANISMS_COPY.feedback.successTitle })
+    expect(within(done).getByText('José Carlos Mendes')).toBeInTheDocument()
   })
 
   it('Calendário: abre no primeiro mês com eventos, setas e dias vizinhos trocam de mês, Lista contínua', async () => {

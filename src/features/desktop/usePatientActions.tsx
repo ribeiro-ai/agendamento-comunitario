@@ -13,7 +13,7 @@ import type { PatientListItem } from '../../domain/types'
 import { formatDateBR } from '../../domain/validation'
 import { useServices } from '../../services'
 
-type Pending = { kind: 'check-in' | 'cancel'; item: PatientListItem } | null
+type Pending = { kind: 'check-in' | 'undo-check-in' | 'cancel'; item: PatientListItem } | null
 
 /**
  * Ações do `Row Action Menu` (Busca/Assistência/Home): check-in abre `Modal — Confirmação` (4014:15240);
@@ -49,8 +49,9 @@ export function usePatientActions(navigate: (route: Route) => void) {
     }
   }
 
-  const onAction = (action: RowMenuAction | 'new-booking', item: PatientListItem) => {
+  const onAction = (action: RowMenuAction | 'new-booking' | 'undo-check-in', item: PatientListItem) => {
     if (action === 'check-in') open({ kind: 'check-in', item })
+    else if (action === 'undo-check-in') open({ kind: 'undo-check-in', item })
     else if (action === 'cancel-booking') open({ kind: 'cancel', item })
     else if (action === 'edit-patient') navigate({ name: 'agendar', patientId: item.patient.id, edit: true })
     else if (action === 'reschedule') navigate({ name: 'agendar', patientId: item.patient.id, reschedule: true })
@@ -59,6 +60,7 @@ export function usePatientActions(navigate: (route: Route) => void) {
 
   const booking = pending?.item.activeBooking ?? null
   const copy = PAGES_COPY.cancel
+  const undoCopy = FLOWS_COPY.undoCheckIn
   const dialogs = (
     <>
       <ModalConfirm
@@ -71,6 +73,33 @@ export function usePatientActions(navigate: (route: Route) => void) {
         onCancel={close}
         onConfirm={() => booking && run(() => services.dayList.checkIn(booking.id))}
       />
+      <DialogLayer open={pending?.kind === 'undo-check-in' && booking !== null} onClose={close} describedBy className={MODAL_CARD}>
+        {({ titleId, descriptionId }) => (
+          <>
+            <div className="flex flex-col gap-2">
+              <h2 id={titleId} className="text-lg font-semibold text-primary">
+                {undoCopy.title}
+              </h2>
+              <p id={descriptionId} className="text-sm text-secondary">
+                {undoCopy.description}
+              </p>
+            </div>
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {undoCopy.error}
+              </p>
+            )}
+            <div className="flex items-center justify-end gap-4">
+              <Button variant="secondary" icon={IconVoltar} onClick={close}>
+                {undoCopy.back}
+              </Button>
+              <Button variant="destructive" icon={IconCheck} disabled={busy} onClick={() => booking && run(() => services.dayList.undoCheckIn(booking.id))} data-autofocus>
+                {undoCopy.confirm}
+              </Button>
+            </div>
+          </>
+        )}
+      </DialogLayer>
       <DialogLayer open={pending?.kind === 'cancel' && booking !== null} onClose={close} describedBy className={MODAL_CARD}>
         {({ titleId, descriptionId }) => (
           <>

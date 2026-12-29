@@ -4,11 +4,11 @@ import type { CalendarEventType } from '../domain/types'
  * Textos das moléculas (case white-label / NDA).
  */
 export const MOLECULES_COPY = {
-  tableHeader: { sectorFilter: 'Filtrar por serviço' },
+  tableHeader: { sectorFilter: 'Filtrar por setor' },
   patientRow: {
     nameLabel: 'Nome',
-    whatsappLabel: 'Final do WhatsApp',
-    sectorLabel: 'Serviço',
+    whatsappLabel: 'Identificador',
+    sectorLabel: 'Setor',
     birthLabel: 'Nascimento',
     themeLabel: 'Motivo do atendimento',
     bookingLabel: 'Agendamento',
@@ -30,11 +30,11 @@ export const MOLECULES_COPY = {
     'cancel-booking': 'Cancelar agendamento',
   },
   selectMenu: {
-    label: 'Serviços',
+    label: 'Setores',
   },
   navGroup: {
-    sectors: 'Serviços',
-    toggle: 'Abrir ou recolher submenu de serviços',
+    sectors: 'Setores',
+    toggle: 'Abrir ou recolher submenu de setores',
   },
   searchToolbar: { newPatient: 'Novo cadastro' },
   emptySearch: {
@@ -51,9 +51,9 @@ export const MOLECULES_COPY = {
     title: 'Bem-vindo à secretaria.',
     subtitle: 'Listagem para os agendados do dia',
   },
-  summary: { name: 'Nome', sector: 'Serviço', date: 'Data', theme: 'Tema' },
+  summary: { name: 'Nome', sector: 'Setor', date: 'Data', theme: 'Tema' },
   textField: { requiredHelper: 'Campo obrigatório.' },
-  selectField: { label: 'Serviço', placeholder: 'Selecione o serviço', helper: 'Selecione o serviço de atendimento.' },
+  selectField: { label: 'Setor', placeholder: 'Selecione o setor', helper: 'Selecione o setor de atendimento.' },
   dateSelector: { title: 'Selecione a data do atendimento:' },
   monthsShort: ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'],
   weekdaysShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],

@@ -10,13 +10,15 @@ export const VALIDATION_COPY = {
   nameTooLong: 'Use no máximo 80 caracteres no nome.',
   whatsappRequired: 'Digite o WhatsApp com DDD.',
   whatsappInvalid: 'Confira o número: DDD + 9 dígitos, começando com 9.',
+  cpfPrefixRequired: 'Digite os 5 primeiros dígitos do CPF.',
+  cpfPrefixInvalid: 'Informe exatamente os 5 primeiros dígitos do CPF.',
   birthdateIncomplete: 'Preencha dia, mês e ano.',
   birthdateInvalid: 'Essa data não existe. Confira dia e mês.',
   birthdateFuture: 'A data de nascimento não pode estar no futuro.',
   themeRequired: 'Informe o motivo do atendimento.',
   themeTooShort: 'O motivo do atendimento precisa ter pelo menos 3 caracteres.',
-  themeTooLong: 'Use no máximo 240 caracteres.',
-  sectorRequired: 'Selecione um serviço para continuar.',
+  themeTooLong: 'Use no máximo 40 caracteres.',
+  sectorRequired: 'Selecione um setor para continuar.',
   dateRequired: 'Selecione uma data para continuar.',
 } as const satisfies Record<ValidationErrorKey, string>
 

@@ -13,20 +13,27 @@ export interface BirthdateValue {
   year: string
 }
 
+/** Meio de identificação do usuário: WhatsApp padrão ou 5 primeiros dígitos do CPF (sem celular). */
+export type ContactKind = 'whatsapp' | 'cpfPrefix'
+
 /** Identidade do assistido (chave composta: evita homônimos — Readme do Figma). */
 export interface PatientIdentity {
   fullName: string
-  /** Só dígitos, 11 caracteres. */
+  /** Só dígitos, 11 caracteres. Vazio quando `contactKind === 'cpfPrefix'`. */
   whatsapp: string
   birthDate: IsoDate
+  contactKind?: ContactKind
+  /** 5 primeiros dígitos do CPF (só dígitos), usado apenas quando `contactKind === 'cpfPrefix'`. */
+  cpfPrefix?: string
 }
 
 export interface Patient {
   id: string
   fullName: string
   birthDate: IsoDate
-  /** Últimos 4 dígitos do celular — `Patient List Row` exibe `**** 3150`. */
+  /** Últimos 4 dígitos do celular ou os 5 primeiros dígitos do CPF quando `contactKind === 'cpfPrefix'`. */
   phoneLast4: string
+  contactKind?: ContactKind
 }
 
 export type BookingStatus = 'active' | 'completed' | 'cancelled' | 'no_show'

@@ -5,6 +5,8 @@ export interface FloatingMenuOptions {
   estimatedHeight?: number
   /** Distância entre gatilho e menu (px). */
   offset?: number
+  /** Quando `overlap`, o topo do menu substitui o próprio gatilho (ex.: `SelectMenu` variant="filter"). */
+  anchor?: 'below' | 'overlap'
 }
 
 /**
@@ -12,7 +14,7 @@ export interface FloatingMenuOptions {
  * Fecha com clique fora, scroll, `Esc` (via `close`) e `Tab`/`Shift+Tab` — nesses dois últimos o foco volta ao gatilho,
  * em vez de escapar para o fim do `document.body`.
  */
-export function useFloatingMenu<T extends HTMLElement = HTMLButtonElement>({ estimatedHeight, offset = 8 }: FloatingMenuOptions = {}) {
+export function useFloatingMenu<T extends HTMLElement = HTMLButtonElement>({ estimatedHeight, offset = 8, anchor = 'below' }: FloatingMenuOptions = {}) {
   const [open, setOpen] = useState(false)
   const [style, setStyle] = useState<CSSProperties>({ top: 0, right: 0 })
   const triggerRef = useRef<T>(null)
@@ -22,9 +24,14 @@ export function useFloatingMenu<T extends HTMLElement = HTMLButtonElement>({ est
     if (!open || !triggerRef.current) return
     const rect = triggerRef.current.getBoundingClientRect()
     const right = Math.max(8, window.innerWidth - rect.right)
+    if (anchor === 'overlap') {
+      const maxTop = estimatedHeight !== undefined ? Math.max(8, window.innerHeight - estimatedHeight - 8) : rect.top
+      setStyle({ top: Math.min(rect.top, maxTop), left: rect.left, width: rect.width })
+      return
+    }
     const fitsBelow = estimatedHeight === undefined || window.innerHeight - rect.bottom >= estimatedHeight
     setStyle(fitsBelow ? { top: rect.bottom + offset, right } : { bottom: window.innerHeight - rect.top + offset, right })
-  }, [open, estimatedHeight, offset])
+  }, [open, estimatedHeight, offset, anchor])
 
   useEffect(() => {
     if (!open) return

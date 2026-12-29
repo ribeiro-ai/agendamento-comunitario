@@ -1,5 +1,5 @@
 import { COMMUNITY_HOUSE } from '../config/house'
-import type { BirthdateValue, CalendarEvent, IsoDate } from './types'
+import type { BirthdateValue, CalendarEvent, ContactKind, IsoDate } from './types'
 
 /** Chaves de erro; o texto exibido fica em `src/copy/validation.ts`. */
 export type ValidationErrorKey =
@@ -9,6 +9,8 @@ export type ValidationErrorKey =
   | 'nameTooLong'
   | 'whatsappRequired'
   | 'whatsappInvalid'
+  | 'cpfPrefixRequired'
+  | 'cpfPrefixInvalid'
   | 'birthdateIncomplete'
   | 'birthdateInvalid'
   | 'birthdateFuture'
@@ -19,7 +21,7 @@ export type ValidationErrorKey =
   | 'dateRequired'
 
 export const THEME_MIN_LENGTH = 3
-export const THEME_MAX_LENGTH = 240
+export const THEME_MAX_LENGTH = 40
 export const NAME_MAX_LENGTH = 80
 
 /* ---------- Normalização pt-BR ---------- */
@@ -102,6 +104,33 @@ export function maskPhoneLast4(last4: string): string {
 /** Exibição mascarada no campo de edição de WhatsApp: `(**) *****-3150`. */
 export function maskWhatsAppMasked(last4: string): string {
   return `(**) *****-${onlyDigits(last4).slice(-4)}`
+}
+
+/* ---------- Prefixo do CPF (exceção sem celular na secretaria) ---------- */
+
+/** Máscara progressiva `XXX.XX` (5 primeiros dígitos do CPF). */
+export function maskCpfPrefix(value: string): string {
+  const digits = onlyDigits(value).slice(0, 5)
+  if (digits.length <= 3) return digits
+  return `${digits.slice(0, 3)}.${digits.slice(3)}`
+}
+
+export function validateCpfPrefix(value: string): ValidationErrorKey | null {
+  const digits = onlyDigits(value)
+  if (digits.length === 0) return 'cpfPrefixRequired'
+  if (digits.length !== 5) return 'cpfPrefixInvalid'
+  return null
+}
+
+/** Exibição resumida na listagem e no CSV: `**** 3150` ou `CPF 482.19***`. */
+export function maskIdentifierSummary(value: string, kind: ContactKind = 'whatsapp'): string {
+  const digits = onlyDigits(value)
+  if (kind === 'cpfPrefix') {
+    const prefix = digits.slice(0, 5)
+    if (prefix.length <= 3) return `CPF ${prefix}***`
+    return `CPF ${prefix.slice(0, 3)}.${prefix.slice(3)}***`
+  }
+  return maskPhoneLast4(digits)
 }
 
 /* ---------- Data de nascimento ---------- */

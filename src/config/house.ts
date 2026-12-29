@@ -17,11 +17,11 @@ export const COMMUNITY_HOUSE = {
 } as const
 
 export const SECTORS = [
-  { slug: 'bem-estar', label: 'Bem-estar', requiresTheme: true },
-  { slug: 'saude-fisica', label: 'Saúde Física', requiresTheme: true },
   { slug: 'psicologia', label: 'Apoio Psicológico', requiresTheme: true },
+  { slug: 'saude-fisica', label: 'Orientação de Saúde', requiresTheme: true },
+  { slug: 'assistencia-social', label: 'Assistência Social', requiresTheme: true },
+  { slug: 'bem-estar', label: 'Bem-estar', requiresTheme: false },
   { slug: 'reabilitacao', label: 'Reabilitação', requiresTheme: false },
-  { slug: 'assistencia-social', label: 'Assistência Social', requiresTheme: false },
 ] as const
 
 export type SectorSlug = (typeof SECTORS)[number]['slug']

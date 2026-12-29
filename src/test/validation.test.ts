@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { VALIDATION_COPY, validationMessage } from '../copy/validation'
 import {
   birthdateToIso,
+  maskCpfPrefix,
+  maskIdentifierSummary,
   maskPhoneLast4,
   maskWhatsApp,
   nextAttendanceDays,
@@ -9,6 +11,7 @@ import {
   searchByName,
   serviceDayOf,
   validateBirthdate,
+  validateCpfPrefix,
   validateName,
   validateTheme,
   validateWhatsApp,
@@ -32,6 +35,16 @@ describe('validation', () => {
     expect(maskPhoneLast4('3150')).toBe('**** 3150')
   })
 
+  it('prefixo do CPF: máscara XXX.XX, exatamente 5 dígitos e resumo formatado', () => {
+    expect(maskCpfPrefix('48219999')).toBe('482.19')
+    expect(maskCpfPrefix('482')).toBe('482')
+    expect(validateCpfPrefix('')).toBe('cpfPrefixRequired')
+    expect(validateCpfPrefix('482.1')).toBe('cpfPrefixInvalid')
+    expect(validateCpfPrefix('482.19')).toBeNull()
+    expect(maskIdentifierSummary('48219', 'cpfPrefix')).toBe('CPF 482.19***')
+    expect(maskIdentifierSummary('3150', 'whatsapp')).toBe('**** 3150')
+  })
+
   it('nascimento: incompleto, inexistente, futuro e válido', () => {
     const now = new Date(2026, 11, 14)
     expect(validateBirthdate({ day: '1', month: '2', year: '19' }, now)).toBe('birthdateIncomplete')
@@ -45,7 +58,7 @@ describe('validation', () => {
     expect(validateTheme('', false)).toBeNull()
     expect(validateTheme('', true)).toBe('themeRequired')
     expect(validateTheme('ab', true)).toBe('themeTooShort')
-    expect(validateTheme('x'.repeat(241), true)).toBe('themeTooLong')
+    expect(validateTheme('x'.repeat(41), true)).toBe('themeTooLong')
     expect(validateTheme('Ansiedade e insônia', true)).toBeNull()
   })
 

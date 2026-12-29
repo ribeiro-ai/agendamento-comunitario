@@ -12,7 +12,7 @@ import { DateSelectorGroup, SelectField, SelectMenu, TextField } from '../../com
 import { ModalConfirm, ModalDiscard, ModalFeedback } from '../../components/ui/organisms'
 import { Reveal } from '../../components/ui/Reveal'
 import { PAGES_COPY } from '../../copy/pages'
-import { formatDateBR, validateTheme } from '../../domain/validation'
+import { formatDateBR, THEME_MAX_LENGTH, validateTheme } from '../../domain/validation'
 import { blockMotion, SIDE_FADE_VARIANTS } from '../../styles/motion'
 import { useDesktopBooking } from './useDesktopBooking'
 import { usePinBooking } from './usePinBooking'
@@ -79,17 +79,37 @@ export function BookingFormPage({ patientId, intent = 'book', navigate }: { pati
                 {...form.name}
               />
             </motion.div>
-            <motion.div {...blockMotion(2)}>
-              <TextField
-                label={copy.whatsapp}
-                placeholder={copy.whatsappPlaceholder}
-                value={values.whatsapp}
-                helper={helper(Boolean(values.whatsapp), copy.whatsappHelper)}
-                error={errors.whatsapp}
-                filled={rescheduling}
-                inputMode="tel"
-                {...form.whatsapp}
-              />
+            <motion.div {...blockMotion(2)} className="flex flex-col gap-1.5">
+              {form.contactKind === 'cpfPrefix' ? (
+                <TextField
+                  label={copy.cpfPrefix}
+                  placeholder={copy.cpfPrefixPlaceholder}
+                  value={values.cpfPrefix}
+                  helper={helper(Boolean(values.cpfPrefix), copy.cpfPrefixHelper)}
+                  error={errors.cpfPrefix}
+                  filled={rescheduling}
+                  inputMode="numeric"
+                  {...form.cpfPrefix}
+                />
+              ) : (
+                <TextField
+                  label={copy.whatsapp}
+                  placeholder={copy.whatsappPlaceholder}
+                  value={values.whatsapp}
+                  helper={helper(Boolean(values.whatsapp), copy.whatsappHelper)}
+                  error={errors.whatsapp}
+                  filled={rescheduling}
+                  inputMode="tel"
+                  {...form.whatsapp}
+                />
+              )}
+              <button
+                type="button"
+                onClick={form.toggleContactKind}
+                className="self-start rounded-md text-xs font-medium text-link underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              >
+                {form.contactKind === 'cpfPrefix' ? copy.switchToWhatsapp : copy.switchToCpf}
+              </button>
             </motion.div>
             <motion.div {...blockMotion(3)}>
               <TextField
@@ -137,7 +157,7 @@ export function BookingFormPage({ patientId, intent = 'book', navigate }: { pati
             <AnimatePresence initial={false}>
               {form.requiresTheme && (
                 <motion.div key="theme" variants={SIDE_FADE_VARIANTS} initial="hidden" animate="shown" exit="hidden">
-                  <TextField label={copy.theme} placeholder={copy.themePlaceholder} value={values.theme} helper={helper(Boolean(values.theme), copy.themeHelper)} error={errors.theme} {...form.theme} />
+                  <TextField label={copy.theme} placeholder={copy.themePlaceholder} value={values.theme} maxLength={THEME_MAX_LENGTH} helper={helper(Boolean(values.theme), copy.themeHelper)} error={errors.theme} {...form.theme} />
                 </motion.div>
               )}
             </AnimatePresence>

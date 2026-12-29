@@ -2,7 +2,7 @@ import { getSector, SECTORS, type SectorSlug } from '../../../config/house'
 import { MOLECULES_COPY } from '../../../copy/molecules'
 import { UI_COPY } from '../../../copy/ui'
 import { cn } from '../cn'
-import { IconCaretUp, SECTOR_ICON } from '../icons'
+import { IconCaretUp, IconFiltrar, SECTOR_ICON } from '../icons'
 import { ScrollArea } from '../ScrollArea'
 import { SECTOR_STYLE } from '../sectorStyles'
 import { SelectOption } from '../SelectOption'
@@ -43,12 +43,16 @@ export function SelectMenu({ variant, value, onSelect, onClose, fullWidth = fals
           onClick={onClose}
           className="flex shrink-0 items-center gap-2 border-b border-subtle bg-action-selection px-4 py-3 text-left text-base text-on-selection outline-none focus-visible:shadow-ring-focus"
         >
-          {HeaderIcon && value && <HeaderIcon className={cn('size-4', SECTOR_STYLE[value].text)} />}
+          {HeaderIcon && value ? (
+            <HeaderIcon className={cn('size-4.5', SECTOR_STYLE[value].text)} />
+          ) : (
+            <IconFiltrar className="size-4.5 text-on-selection" />
+          )}
           <span className="min-w-0 flex-1 truncate">{label(value)}</span>
           <IconCaretUp className="size-3" />
         </button>
       )}
-      <ScrollArea ref={ref} role="menu" tabIndex={-1} aria-label={MOLECULES_COPY.selectMenu.label} onKeyDown={onKeyDown} className="p-1" contentClassName="flex flex-col gap-1">
+      <ScrollArea ref={ref} role="menu" tabIndex={-1} aria-label={MOLECULES_COPY.selectMenu.label} onKeyDown={onKeyDown} className="p-2" contentClassName="flex flex-col gap-2">
         {options.map((slug) => (
           <SelectOption
             key={slug ?? 'all'}

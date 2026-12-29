@@ -13,7 +13,7 @@ export interface MockOptions {
 }
 
 interface Store {
-  patients: (Patient & { whatsapp: string })[]
+  patients: (Patient & { whatsapp: string; cpfPrefix?: string })[]
   bookings: Booking[]
 }
 
@@ -22,7 +22,16 @@ function seed(serviceDay: IsoDate, nextDay: IsoDate): Store {
   const store: Store = { patients: [], bookings: [] }
   SEED_PATIENTS.forEach((item, index) => {
     const id = `pat-${index + 1}`
-    store.patients.push({ id, fullName: item.name, birthDate: item.birth, phoneLast4: item.last4, whatsapp: item.whatsapp ?? `2198000${item.last4}` })
+    const isCpf = item.contactKind === 'cpfPrefix'
+    store.patients.push({
+      id,
+      fullName: item.name,
+      birthDate: item.birth,
+      phoneLast4: isCpf ? (item.cpfPrefix ?? item.last4) : item.last4,
+      contactKind: item.contactKind ?? 'whatsapp',
+      whatsapp: isCpf ? '' : (item.whatsapp ?? `2198000${item.last4}`),
+      cpfPrefix: isCpf ? (item.cpfPrefix ?? item.last4) : undefined,
+    })
     if (item.booking) {
       store.bookings.push({
         id: `bk-${index + 1}`,
@@ -93,14 +102,28 @@ export function createMockServices({ now = () => new Date(), latencyMs = 250 }: 
       },
       async lookup(identity, signal) {
         await wait(signal)
-        const found = store.patients.find((patient) => patient.whatsapp === onlyDigits(identity.whatsapp) && patient.birthDate === identity.birthDate)
+        if (identity.contactKind === 'cpfPrefix') {
+          const prefix = onlyDigits(identity.cpfPrefix ?? '')
+          const found = store.patients.find((patient) => patient.contactKind === 'cpfPrefix' && patient.cpfPrefix === prefix && patient.birthDate === identity.birthDate)
+          return found ? item(found) : null
+        }
+        const found = store.patients.find((patient) => patient.contactKind !== 'cpfPrefix' && patient.whatsapp === onlyDigits(identity.whatsapp) && patient.birthDate === identity.birthDate)
         return found ? item(found) : null
       },
       async create(identity) {
         await wait()
+        if (identity.contactKind === 'cpfPrefix') {
+          const cpfPrefix = onlyDigits(identity.cpfPrefix ?? '')
+          if (store.patients.some((patient) => patient.contactKind === 'cpfPrefix' && patient.cpfPrefix === cpfPrefix && patient.birthDate === identity.birthDate)) {
+            throw new ServiceError('conflict', 'patient exists')
+          }
+          const patient = { id: `pat-${++sequence}`, fullName: identity.fullName, birthDate: identity.birthDate, phoneLast4: cpfPrefix, contactKind: 'cpfPrefix' as const, whatsapp: '', cpfPrefix }
+          store.patients.push(patient)
+          return { ...patient }
+        }
         const whatsapp = onlyDigits(identity.whatsapp)
-        if (store.patients.some((patient) => patient.whatsapp === whatsapp && patient.birthDate === identity.birthDate)) throw new ServiceError('conflict', 'patient exists')
-        const patient = { id: `pat-${++sequence}`, fullName: identity.fullName, birthDate: identity.birthDate, phoneLast4: whatsapp.slice(-4), whatsapp }
+        if (store.patients.some((patient) => patient.contactKind !== 'cpfPrefix' && patient.whatsapp === whatsapp && patient.birthDate === identity.birthDate)) throw new ServiceError('conflict', 'patient exists')
+        const patient = { id: `pat-${++sequence}`, fullName: identity.fullName, birthDate: identity.birthDate, phoneLast4: whatsapp.slice(-4), contactKind: 'whatsapp' as const, whatsapp }
         store.patients.push(patient)
         return { ...patient }
       },
@@ -110,7 +133,15 @@ export function createMockServices({ now = () => new Date(), latencyMs = 250 }: 
         if (!patient) throw new ServiceError('not-found', `patient ${patientId}`)
         if (changes.fullName) patient.fullName = changes.fullName
         if (changes.birthDate) patient.birthDate = changes.birthDate
-        if (changes.whatsapp) {
+        if (changes.contactKind === 'cpfPrefix' && changes.cpfPrefix) {
+          const prefix = onlyDigits(changes.cpfPrefix).slice(0, 5)
+          patient.contactKind = 'cpfPrefix'
+          patient.cpfPrefix = prefix
+          patient.whatsapp = ''
+          patient.phoneLast4 = prefix
+        } else if (changes.whatsapp) {
+          patient.contactKind = 'whatsapp'
+          patient.cpfPrefix = undefined
           patient.whatsapp = onlyDigits(changes.whatsapp)
           patient.phoneLast4 = patient.whatsapp.slice(-4)
         }

@@ -4,7 +4,7 @@ import { useFloatingMenu } from '../../components/ui/useFloatingMenu'
 import { PatientListRow, RowActionMenu, type RowMenuAction } from '../../components/ui/molecules'
 import { MOLECULES_COPY } from '../../copy/molecules'
 import type { PatientListItem } from '../../domain/types'
-import { formatDateBR, maskPhoneLast4 } from '../../domain/validation'
+import { formatDateBR, maskIdentifierSummary } from '../../domain/validation'
 
 export interface PatientRowProps {
   item: PatientListItem
@@ -12,7 +12,7 @@ export interface PatientRowProps {
   stripe: 'base' | 'subtle'
   expanded: boolean
   onExpandedChange: (expanded: boolean) => void
-  onAction: (action: RowMenuAction | 'new-booking', item: PatientListItem) => void
+  onAction: (action: RowMenuAction | 'new-booking' | 'undo-check-in', item: PatientListItem) => void
   /** Setores — Setor aberto: subtítulo = motivo do atendimento (4014:15531). */
   subtitle?: 'phone' | 'theme'
   /** Posição na lista (cascata de entrada). */
@@ -31,6 +31,7 @@ export function PatientRow({ item, serviceDay, stripe, expanded, onExpandedChang
   const { patient, activeBooking: booking } = item
   // Regra única: check-in só para agendamento do dia ainda sem check-in — vale para o avatar (borda + clique) e para o menu.
   const canCheckIn = Boolean(booking && booking.date === serviceDay && !booking.checkedInAt)
+  const canUndoCheckIn = Boolean(booking && booking.date === serviceDay && booking.checkedInAt)
   const actions: RowMenuAction[] = booking
     ? [...(canCheckIn ? (['check-in'] as const) : []), 'edit-patient', 'reschedule', 'cancel-booking']
     : ['edit-patient', 'new-booking']
@@ -45,7 +46,8 @@ export function PatientRow({ item, serviceDay, stripe, expanded, onExpandedChang
       expanded={expanded}
       onExpandedChange={onExpandedChange}
       onQuickCheckIn={canCheckIn ? () => onAction('check-in', item) : undefined}
-      maskedPhone={maskPhoneLast4(patient.phoneLast4)}
+      onUndoCheckIn={canUndoCheckIn ? () => onAction('undo-check-in', item) : undefined}
+      maskedPhone={maskIdentifierSummary(patient.phoneLast4, patient.contactKind)}
       subtitle={subtitle === 'theme' && booking?.theme ? booking.theme : undefined}
       birthDate={formatDateBR(patient.birthDate)}
       sector={booking?.sector ?? null}

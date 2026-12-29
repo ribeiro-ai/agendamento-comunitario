@@ -32,7 +32,36 @@ export function IdentifyStep({ titleId, form, from, busy, onBack, onContinue }: 
       <div className="flex flex-col gap-5">
         <StepProgress step={1} titleId={titleId} />
         <TextField label={copy.name} value={values.name} helper={copy.nameHelper} error={errors.name} autoComplete="name" {...form.name} />
-        <TextField label={copy.whatsapp} value={values.whatsapp} helper={copy.whatsappHelper} error={errors.whatsapp} inputMode="tel" autoComplete="tel-national" {...form.whatsapp} />
+        <div className="flex flex-col gap-1.5">
+          {form.contactKind === 'cpfPrefix' ? (
+            <TextField
+              label={copy.cpfPrefix}
+              placeholder={copy.cpfPrefixPlaceholder}
+              value={values.cpfPrefix}
+              helper={copy.cpfPrefixHelper}
+              error={errors.cpfPrefix}
+              inputMode="numeric"
+              {...form.cpfPrefix}
+            />
+          ) : (
+            <TextField
+              label={copy.whatsapp}
+              value={values.whatsapp}
+              helper={copy.whatsappHelper}
+              error={errors.whatsapp}
+              inputMode="tel"
+              autoComplete="tel-national"
+              {...form.whatsapp}
+            />
+          )}
+          <button
+            type="button"
+            onClick={form.toggleContactKind}
+            className="self-start rounded-md text-xs font-medium text-link underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            {form.contactKind === 'cpfPrefix' ? copy.switchToWhatsapp : copy.switchToCpf}
+          </button>
+        </div>
         <TextField label={copy.birth} value={values.birth} placeholder={copy.birthPlaceholder} helper={copy.birthHelper} error={errors.birth} inputMode="numeric" {...form.birth} />
       </div>
       {/* `Ações e aviso` (4032:41446): gap 8; aviso textAlign LEFT. */}

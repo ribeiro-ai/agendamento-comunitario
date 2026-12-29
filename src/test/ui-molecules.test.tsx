@@ -84,7 +84,7 @@ describe('Moléculas', () => {
     expect(onSelect).toHaveBeenCalledWith(null)
     rerender(<M.SelectMenu variant="form" value="saude-fisica" onSelect={onSelect} onClose={() => undefined} />)
     expect(screen.getAllByRole('menuitemradio')).toHaveLength(5)
-    expect(screen.getByRole('menuitemradio', { name: 'Saúde Física' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('menuitemradio', { name: 'Orientação de Saúde' })).toHaveAttribute('aria-checked', 'true')
   })
 
   it('Text Field: Reward Early / Punish Late', async () => {
@@ -145,7 +145,7 @@ describe('Moléculas', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const menu = screen.getByRole('menu')
     expect(menu.closest('form')).toBeNull()
-    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Saúde Física' }))
+    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Orientação de Saúde' }))
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
 
@@ -203,7 +203,7 @@ describe('Moléculas', () => {
     render(<Harness />)
     expect(screen.getByRole('link', { name: copy.navGroup.sectors })).toHaveAttribute('href', '#setores')
     fireEvent.click(screen.getByRole('button', { name: copy.navGroup.toggle }))
-    expect(screen.getByRole('link', { name: 'Saúde Física' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Orientação de Saúde' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getAllByRole('link')).toHaveLength(6)
   })
 

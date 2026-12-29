@@ -21,7 +21,7 @@ export const UI_COPY = {
     label: 'Buscar pelo nome',
     clear: 'Limpar busca',
   },
-  allSectors: 'Todos os serviços',
+  allSectors: 'Todos os setores',
   countdown: (seconds: number) => `Voltando para a lista em ${seconds}s`,
   percent: (value: number) => `${value}%`,
   occupancy: (sector: string, percent: number) => `Ocupação de ${sector}: ${percent}%`,

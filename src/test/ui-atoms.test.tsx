@@ -28,7 +28,7 @@ describe('Ícones (Figma 4011:29120)', () => {
   it('exporta os 33 ícones e 1 por setor', () => {
     expect(ALL_ICONS).toHaveLength(33)
     expect(new Set(ALL_ICONS.map((icon) => icon.displayName)).size).toBe(33)
-    expect(Object.keys(SECTOR_ICON)).toEqual(SECTORS.map((sector) => sector.slug))
+    expect(Object.keys(SECTOR_ICON).sort()).toEqual(SECTORS.map((sector) => sector.slug).sort())
   })
 
   it.each(ALL_ICONS.map((Icon) => [Icon.displayName, Icon] as const))('%s: decorativo, currentColor, sem cor literal', (_name, Icon) => {
@@ -98,7 +98,7 @@ describe('Átomos', () => {
         <AttendanceBadge sector="assistencia-social" checkedIn checkInAvailable />
       </>,
     )
-    expect(screen.getByText(UI_COPY.attendance.scheduled('Saúde Física'))).toBeInTheDocument()
+    expect(screen.getByText(UI_COPY.attendance.scheduled('Orientação de Saúde'))).toBeInTheDocument()
     expect(screen.getByText(UI_COPY.attendance.checkedIn('Bem-estar'))).toBeInTheDocument()
     expect(screen.getByText(UI_COPY.attendance.noBooking)).toBeInTheDocument()
     const [available, checked, , future, done] = container.querySelectorAll(':scope > span')

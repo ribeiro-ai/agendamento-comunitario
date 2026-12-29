@@ -8,6 +8,7 @@ import { DateSelectorGroup, SelectField, StepProgress, TextField } from '../../c
 import { BottomSheetSector } from '../../components/ui/organisms'
 import { Reveal } from '../../components/ui/Reveal'
 import { FLOWS_COPY } from '../../copy/flows'
+import { THEME_MAX_LENGTH } from '../../domain/validation'
 import type { BookingForm } from '../booking/useBookingForm'
 import { FlowHeading, RowActions } from './flowParts'
 
@@ -51,7 +52,7 @@ export function ScheduleStep({ titleId, form, mode, onBack, onConfirm }: Schedul
           error={errors.sector}
         />
         <Reveal show={form.requiresTheme}>
-          <TextField className="pt-5" label={copy.theme} value={values.theme} helper={copy.themeHelper} error={errors.theme} {...form.theme} />
+          <TextField className="pt-5" label={copy.theme} value={values.theme} maxLength={THEME_MAX_LENGTH} helper={copy.themeHelper} error={errors.theme} {...form.theme} />
         </Reveal>
         <Reveal show={Boolean(values.sector)}>
           <div className="flex flex-col gap-2 pt-5">

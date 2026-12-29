@@ -8,7 +8,7 @@ export const FLOWS_COPY = {
   home: {
     listTitle: 'Lista de agendados',
     newPatient: 'Novo cadastro',
-    filter: 'Filtrar por serviço',
+    filter: 'Filtrar por setor',
   },
   checkIn: {
     title: 'Confirmar presença?',
@@ -30,6 +30,11 @@ export const FLOWS_COPY = {
     nameHelper: 'Nome e sobrenome obrigatórios.',
     whatsapp: 'WhatsApp com DDD',
     whatsappHelper: 'Usado para evitar duplicidades.',
+    cpfPrefix: '5 primeiros dígitos do CPF',
+    cpfPrefixPlaceholder: 'Ex.: 482.19',
+    cpfPrefixHelper: 'Alternativa para quem não possui celular.',
+    switchToCpf: 'Sem celular? Usar 5 dígitos do CPF',
+    switchToWhatsapp: 'Informar WhatsApp',
     birth: 'Data de nascimento',
     birthPlaceholder: 'DD / MM / AAAA',
     birthHelper: 'DD / MM / AAAA',
@@ -39,8 +44,8 @@ export const FLOWS_COPY = {
     notice: 'Uso interno da secretaria',
   },
   schedule: {
-    sector: 'Serviço de atendimento',
-    sectorPlaceholder: 'Selecione o serviço',
+    sector: 'Setor de atendimento',
+    sectorPlaceholder: 'Selecione o setor',
     theme: 'Motivo do atendimento',
     themeHelper: 'Conforme registrado na triagem.',
     back: 'Voltar',
@@ -72,7 +77,7 @@ export const FLOWS_COPY = {
   },
   editConfirm: {
     title: 'Deseja editar o agendamento?',
-    description: 'É possível alterar serviço, motivo do atendimento e data de acordo com a disponibilidade.',
+    description: 'É possível alterar setor, motivo do atendimento e data de acordo com a disponibilidade.',
     back: 'Voltar',
     next: 'Continuar',
   },

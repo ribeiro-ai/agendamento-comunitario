@@ -23,13 +23,13 @@ export const ORGANISMS_COPY = {
     label: 'Usuários do dia',
   },
   sectorList: {
-    label: 'Serviços',
+    label: 'Setores',
   },
   confirm: {
     title: 'Confirmar presença?',
     description: 'Faça o check-in rápido de quem acabou de chegar.',
     name: 'Nome',
-    sector: 'Serviço',
+    sector: 'Setor',
     booking: 'Agendamento',
     back: 'Voltar',
     confirm: 'Confirmar presença',
@@ -65,7 +65,7 @@ export const ORGANISMS_COPY = {
     retry: 'Tentar novamente',
   },
   sectorSheet: {
-    title: 'Selecione o serviço',
+    title: 'Selecione o setor',
     close: 'Fechar',
   },
   mobileHeader: {

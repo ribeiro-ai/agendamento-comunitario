@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useAppState } from '../../app/appState'
 import type { Route } from '../../app/route'
 import { useTiming } from '../../app/timing'
@@ -9,7 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { PageHeader, SearchToolbar, SelectMenu, TableHeader } from '../../components/ui/molecules'
 import { TableCard } from '../../components/ui/organisms'
 import { SelectTrigger } from '../../components/ui/SelectTrigger'
-import { useDismissMenu } from '../../components/ui/useDismissMenu'
+import { useFloatingMenu } from '../../components/ui/useFloatingMenu'
 import { PAGES_COPY } from '../../copy/pages'
 import { UI_COPY } from '../../copy/ui'
 import { formatDateBR, normalizeText } from '../../domain/validation'
@@ -32,10 +33,7 @@ export function PatientsPage({ variant, navigate }: { variant: PatientsVariant; 
   const { serviceDay, revision } = useAppState()
   const [query, setQuery] = useState('')
   const [sector, setSector] = useState<SectorSlug | null>(null)
-  const [filterOpen, setFilterOpen] = useState(false)
-  const filterRef = useRef<HTMLDivElement>(null)
-  const closeFilter = useCallback(() => setFilterOpen(false), [])
-  useDismissMenu(filterRef, filterOpen, closeFilter)
+  const filterMenu = useFloatingMenu({ estimatedHeight: 372, anchor: 'overlap' })
   const [expanded, setExpanded] = useState<string | null>(null)
   const { onAction, dialogs } = usePatientActions(navigate)
   const term = useDebounced(query.trim(), variant === 'busca' ? timing.searchDebounceMs : 0)
@@ -89,20 +87,31 @@ export function PatientsPage({ variant, navigate }: { variant: PatientsVariant; 
         onNewPatient={() => navigate({ name: 'agendar', patientId: null })}
         header={
           <TableHeader variant="sector-filter">
-            <div ref={filterRef} className="relative">
-              <SelectTrigger label={sector ? getSector(sector).label : UI_COPY.allSectors} sector={sector} open={filterOpen} onClick={() => setFilterOpen((open) => !open)} />
-              {filterOpen && (
-                <SelectMenu
-                  variant="filter"
-                  value={sector}
-                  className="absolute top-full right-0 z-10 mt-2"
-                  onSelect={(value) => {
-                    setSector(value)
-                    setFilterOpen(false)
-                  }}
-                  onClose={closeFilter}
-                />
-              )}
+            <div>
+              <SelectTrigger
+                ref={filterMenu.triggerRef}
+                label={sector ? getSector(sector).label : UI_COPY.allSectors}
+                sector={sector}
+                open={filterMenu.open}
+                onClick={filterMenu.toggle}
+                className={filterMenu.open ? 'w-60 invisible' : 'w-60'}
+              />
+              {filterMenu.open &&
+                createPortal(
+                  <div ref={filterMenu.menuRef} className="fixed z-50" style={filterMenu.menuStyle}>
+                    <SelectMenu
+                      variant="filter"
+                      fullWidth
+                      value={sector}
+                      onSelect={(value) => {
+                        setSector(value)
+                        filterMenu.close()
+                      }}
+                      onClose={filterMenu.close}
+                    />
+                  </div>,
+                  document.body,
+                )}
             </div>
           </TableHeader>
         }

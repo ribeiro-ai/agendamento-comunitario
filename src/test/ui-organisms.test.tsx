@@ -94,7 +94,7 @@ describe('Organismos', () => {
     const onClose = vi.fn()
     render(<O.BottomSheetSector open value={null} onSelect={onSelect} onClose={onClose} />)
     expect(screen.getByRole('dialog', { name: copy.sectorSheet.title })).toHaveAttribute('aria-modal', 'true')
-    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Saúde Física' }))
+    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Orientação de Saúde' }))
     expect(onSelect).toHaveBeenCalledWith('saude-fisica')
     await userEvent.click(screen.getByRole('button', { name: copy.sectorSheet.close }))
     expect(onClose).toHaveBeenCalledOnce()
@@ -113,7 +113,7 @@ describe('Organismos', () => {
     await userEvent.click(screen.getByRole('button', { name: copy.mobileHeader.newBooking }))
     expect(onNew).toHaveBeenCalledOnce()
     expect(screen.getByText(MOLECULES_COPY.emptySearch.title)).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: /Saúde Física/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Orientação de Saúde/ }))
     expect(onSelect).toHaveBeenCalledWith('saude-fisica')
   })
 

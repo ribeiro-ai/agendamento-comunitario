@@ -42,11 +42,14 @@ describe('Patient List Row — fileira clicável e Fast check-in', () => {
     expect(screen.queryByRole('button', { name: row.checkIn('Beatriz Souza Martins') })).not.toBeInTheDocument()
     expect(header.querySelector('span.rounded-full')).not.toHaveClass('border')
 
-    // Check-in já feito (busca global inclui check-ins): sem botão de check-in e sem borda.
+    // Check-in já feito (busca global inclui check-ins): botão de desfazer check-in sem borda do setor.
     await user.type(screen.getByRole('searchbox'), 'Helena')
     const done = await screen.findByRole('button', { name: row.expand('Helena Martins Duarte') })
     expect(screen.queryByRole('button', { name: row.checkIn('Helena Martins Duarte') })).not.toBeInTheDocument()
-    expect(done.querySelector('[data-checked-in]')).not.toHaveClass('border')
+    const undo = screen.getByRole('button', { name: row.undoCheckIn('Helena Martins Duarte') })
+    expect(undo).toHaveAttribute('data-quick-undo')
+    expect(undo.querySelector('[data-checked-in]')).not.toHaveClass('border')
+    expect(done.querySelector('[data-checked-in]')).toBeNull()
   })
 
   it('Tab dentro do menu em portal fecha o menu e devolve o foco ao botão', async () => {
@@ -125,10 +128,10 @@ describe('Patient List Row — fileira clicável e Fast check-in', () => {
   it('Editar cadastro abre todos os campos habilitados (sem bloquear nome, WhatsApp, nascimento ou motivo do atendimento)', async () => {
     const user = userEvent.setup()
     renderApp({ width: DESKTOP, hash: '#/busca' })
-    await user.click(await screen.findByText('Ana Paula Ferreira'))
-    await user.click(await screen.findByRole('button', { name: row.more('Ana Paula Ferreira') }))
+    await user.click(await screen.findByText('Carlos Eduardo Pires'))
+    await user.click(await screen.findByRole('button', { name: row.more('Carlos Eduardo Pires') }))
     await user.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: MOLECULES_COPY.rowActionMenu['edit-patient'] }))
-    const nameInput = await screen.findByDisplayValue('Ana Paula Ferreira')
+    const nameInput = await screen.findByDisplayValue('Carlos Eduardo Pires')
     expect(nameInput).toBeEnabled()
     expect(screen.getByLabelText(PAGES_COPY.form.whatsapp)).toBeEnabled()
     expect(screen.getByLabelText(PAGES_COPY.form.birth)).toBeEnabled()
@@ -160,15 +163,15 @@ describe('Setor aberto — presença e data', () => {
     expect(todos()?.textContent).toBe(S.all)
   })
 
-  it('Setor aberto: subtítulo recolhido mostra motivo do atendimento, mas card expandido mostra Final do WhatsApp real', async () => {
+  it('Setor aberto: subtítulo recolhido mostra motivo do atendimento, mas card expandido mostra Identificador real', async () => {
     const user = userEvent.setup()
-    renderApp({ width: DESKTOP, hash: '#/setores/bem-estar' })
-    await screen.findByText('Vera Lúcia Campos')
-    expect(screen.getByText('Insônia')).toBeInTheDocument()
-    await user.click(screen.getByText('Vera Lúcia Campos'))
-    expect(await screen.findByText('**** 1187')).toBeInTheDocument()
-    expect(screen.getByText(row.whatsappLabel).nextElementSibling).toHaveTextContent('**** 1187')
-    expect(screen.getByText(row.themeLabel).nextElementSibling).toHaveTextContent('Insônia')
+    renderApp({ width: DESKTOP, hash: '#/setores/saude-fisica' })
+    await screen.findByText('Jorge Luiz Vasconcelos')
+    expect(screen.getByText('Pós-cirúrgico cardíaco')).toBeInTheDocument()
+    await user.click(screen.getByText('Jorge Luiz Vasconcelos'))
+    expect(await screen.findByText('**** 5867')).toBeInTheDocument()
+    expect(screen.getByText(row.whatsappLabel).nextElementSibling).toHaveTextContent('**** 5867')
+    expect(screen.getByText(row.themeLabel).nextElementSibling).toHaveTextContent('Pós-cirúrgico cardíaco')
   })
 
   it('Date Trigger abre o menu de datas, troca a data e recarrega a lista; Esc fecha', async () => {

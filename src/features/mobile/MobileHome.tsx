@@ -4,7 +4,7 @@ import { useTiming } from '../../app/timing'
 import { useAsyncData } from '../../app/useAsyncData'
 import { getSector, type SectorSlug } from '../../config/house'
 import { FLOWS_COPY } from '../../copy/flows'
-import { formatDateBR, maskPhoneLast4, normalizeText, searchByName } from '../../domain/validation'
+import { formatDateBR, maskIdentifierSummary, normalizeText, searchByName } from '../../domain/validation'
 import { useServices } from '../../services'
 import { EmptyState, PatientListRowMobile, SelectMenu } from '../../components/ui/molecules'
 import { IconCalendarPlus } from '../../components/ui/icons'
@@ -103,7 +103,7 @@ export function MobileHome({ onNewBooking }: MobileHomeProps) {
               key={item.patient.id}
               cascadeIndex={index}
               name={item.patient.fullName}
-              maskedPhone={maskPhoneLast4(item.patient.phoneLast4)}
+              maskedPhone={maskIdentifierSummary(item.patient.phoneLast4, item.patient.contactKind)}
               sector={item.activeBooking?.sector ?? null}
               checkedIn={Boolean(item.activeBooking?.checkedInAt)}
               stripe={index % 2 === 0 ? 'base' : 'subtle'}
